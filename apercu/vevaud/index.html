@@ -8,12 +8,12 @@
 <meta name="description" content="Vevaud Delta Services, climatisation, pompes à chaleur, électricité et plomberie à Limoges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=optional" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1c2b'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%237fd3f2'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=optional" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f8fd8'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%23ef7d32'/%3E%3C/svg%3E">
 <meta property="og:title" content="Vevaud Delta Services · Climatisation et électricité à Limoges">
 <meta property="og:description" content="Vevaud Delta Services, climatisation, pompes à chaleur, électricité et plomberie à Limoges.">
-<meta name="theme-color" content="#0a1c2b">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="theme-color" content="#f6f9fb">
+<link rel="stylesheet" href="style.css?v=10">
 <script>try{if(sessionStorage.getItem("vu"))document.documentElement.classList.add("deja-vu");sessionStorage.setItem("vu","1")}catch(e){}</script>
 </head>
 <body>
@@ -27,50 +27,45 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <div class="bande-thermique" aria-hidden="true"><span class="curseur-t"></span></div>
 </header>
 <main>
-<section class="ouverture">
-  <div class="conteneur ouverture-grille">
-    <div>
-      <p class="note"><span class="etoiles" aria-hidden="true">★★★★★</span><span><b>4,8 sur Google</b> · 82 avis</span></p>
-      <h1 class="geant">Climatisation, pompes à chaleur <span class="trait">et électricité à Limoges.</span></h1>
-      <p class="chapeau">Installation et entretien, avec une équipe de techniciens et un secrétariat qui vous répond.</p>
-      <div class="actions"><a class="bouton plein" href="contact.html">Demander un devis</a><a class="bouton vide" href="tel:+33555480541">05 55 48 05 41</a></div>
+<section class="accueil">
+  <div class="conteneur accueil-grille">
+    <div class="accueil-texte">
+      <p class="note"><span class="etoiles" aria-hidden="true">★★★★★</span> <b>4,8 sur Google</b> · 82 avis</p>
+      <h1>Le bon air,<br><span class="froid-txt">été</span> comme <span class="chaud-txt">hiver.</span></h1>
+      <p class="chapeau">Climatisation, pompes à chaleur, électricité et plomberie à Limoges. Installation et entretien, avec une équipe de techniciens et un secrétariat qui vous répond.</p>
+      <div class="actions"><a class="bouton" href="contact.html">Demander un devis</a><a class="bouton contour" href="tel:+33555480541">05 55 48 05 41</a></div>
     </div>
-    <div class="tableau thermo" id="tableau" data-mode="">
-      <div class="tableau-tete"><span>Nos interventions</span><span class="voyant"><i></i><span id="etat">Choisissez</span></span></div>
-      <div class="rail" role="group" aria-label="Choisissez un type d'intervention">
-        <button class="dj" type="button" data-s="clim" aria-pressed="false"><span class="mode-ico" aria-hidden="true">❄</span><span class="etq">Climatisation</span></button>
-        <button class="dj" type="button" data-s="pac" aria-pressed="false"><span class="mode-ico" aria-hidden="true">♨</span><span class="etq">Pompe à chaleur</span></button>
-        <button class="dj" type="button" data-s="elec" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚡</span><span class="etq">Électricité</span></button>
-        <button class="dj" type="button" data-s="plomb" aria-pressed="false"><span class="mode-ico" aria-hidden="true">💧</span><span class="etq">Plomberie</span></button>
+    <div class="telecommande tableau" id="tableau" data-mode="">
+      <div class="ecran"><span class="ecran-mode" id="etat">Choisissez un mode</span><div class="fiche vide" id="fiche" aria-live="polite"><p>Appuyez sur un bouton ↓</p></div></div>
+      <div class="touches rail" role="group" aria-label="Choisissez une intervention">
+        <button class="dj t-clim" type="button" data-s="clim" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/><path d="M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/></svg><span class="etq">Climatisation</span></button>
+        <button class="dj t-pac" type="button" data-s="pac" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3.2"/><path d="M15 10h3M15 14h3"/></svg><span class="etq">Pompe à chaleur</span></button>
+        <button class="dj t-elec" type="button" data-s="elec" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="etq">Électricité</span></button>
+        <button class="dj t-plomb" type="button" data-s="plomb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span class="etq">Plomberie</span></button>
       </div>
-      <div class="fiche vide" id="fiche" aria-live="polite"><p>Choisissez une intervention</p></div>
     </div>
   </div>
 </section>
-<div class="chiffres"><div class="conteneur">
-  <div class="c"><b>4,8 sur Google</b><span>82 avis clients</span></div>
-  <div class="c"><b>Une équipe</b><span>techniciens et secrétariat</span></div>
-  <div class="c"><b>Limoges</b><span>60 av. du Général René Chambe</span></div>
-</div></div>
 <section class="bloc"><div class="conteneur">
-  <div class="titre-bloc"><h2 class="grand">Ce que nos clients remarquent</h2><p>D'après leurs avis Google.</p></div>
-  <div class="atouts">
-    <article><h3>Des conseils dès la première visite</h3><p>« 1ère visite super conseil. »</p><span>Evelyne J., climatisation</span></article>
-    <article><h3>Un chantier laissé propre</h3><p>« Laisse le chantier propre. »</p><span>Evelyne J., climatisation</span></article>
-    <article><h3>Un secrétariat réactif</h3><p>« Secrétariat très réactif pour répondre planifier l'intervention. »</p><span>Evelyne J., climatisation</span></article>
-  </div>
+  <h2 class="titre-sec">Ce que nos clients remarquent</h2>
+  <ol class="remarques">
+    <li><span class="degre" aria-hidden="true"></span><div><h3>Des conseils dès la première visite</h3><p>« 1ère visite super conseil. » <small>Evelyne J.</small></p></div></li>
+    <li><span class="degre" aria-hidden="true"></span><div><h3>Un chantier laissé propre</h3><p>« Laisse le chantier propre. » <small>Evelyne J.</small></p></div></li>
+    <li><span class="degre" aria-hidden="true"></span><div><h3>Un secrétariat réactif</h3><p>« Secrétariat très réactif pour répondre planifier l'intervention. » <small>Evelyne J.</small></p></div></li>
+  </ol>
 </div></section>
-<section class="bloc fond-clair"><div class="conteneur">
-  <div class="avis-tete"><h2 class="grand">Ils nous ont fait confiance</h2><div class="grosse-note"><b>4,8</b><span><span class="etoiles">★★★★★</span><br>sur Google, 82 avis</span></div></div>
-  <div class="avis-grille">
-      <blockquote><span class="etoiles" aria-label="5 étoiles">★★★★★</span><p>« Un travail soigné, des lieux laissés propres et avec une équipe compétente. »</p><footer>Louis G., climatisation</footer></blockquote>
-      <blockquote><span class="etoiles" aria-label="5 étoiles">★★★★★</span><p>« Du devis à la fin des travaux, que des compliments à faire : réactivité, professionnalisme, sérieux. »</p><footer>Christian B., climatisation</footer></blockquote>
-      <blockquote><span class="etoiles" aria-label="5 étoiles">★★★★★</span><p>« Depuis 4 ans, Sébastien intervient régulièrement chez nous pour l'entretien de la pompe à chaleur. »</p><footer>Liviu M., pompe à chaleur</footer></blockquote>
-    </div>
+<section class="bloc avis-bloc"><div class="conteneur">
+  <div class="avis-tete"><h2 class="titre-sec">Ils nous ont fait confiance</h2><p class="grosse-note"><b>4,8</b><span>sur Google<br>82 avis</span></p></div>
+  <div class="citations">
+  <figure class="c1"><blockquote>« Un travail soigné, des lieux laissés propres et avec une équipe compétente. »</blockquote><figcaption>Louis G. · climatisation · ★★★★★</figcaption></figure>
+  <figure class="c2"><blockquote>« Du devis à la fin des travaux, que des compliments à faire : réactivité, professionnalisme, sérieux. »</blockquote><figcaption>Christian B. · climatisation · ★★★★★</figcaption></figure>
+  <figure class="c3"><blockquote>« Depuis 4 ans, Sébastien intervient régulièrement chez nous pour l'entretien de la pompe à chaleur. »</blockquote><figcaption>Liviu M. · pompe à chaleur · ★★★★★</figcaption></figure>
+</div>
 </div></section>
-<section class="appel-fin"><div class="conteneur"><h2>Un projet ? Parlons-en.</h2><p>Décrivez-nous votre projet, nous vous recontactons.</p><div class="actions"><a class="bouton plein" href="contact.html">Demander un devis</a><a class="bouton vide" href="tel:+33555480541">05 55 48 05 41</a></div></div></section>
+<section class="fin"><div class="conteneur"><p class="fin-sur">Un projet ?</p><h2>Parlons-en.</h2><div class="actions"><a class="bouton" href="contact.html">Demander un devis</a><a class="bouton contour" href="tel:+33555480541">05 55 48 05 41</a></div></div></section>
 </main>
 <footer class="pied">
   <div class="conteneur pied-grille">
@@ -101,7 +96,7 @@ function lancerPage(premiere){
   const tab=document.getElementById('tableau');
   if(tab){
     const fiche=document.getElementById('fiche'), etat=document.getElementById('etat'), bts=[...tab.querySelectorAll('.dj[data-s]')];
-    const choisir=k=>{tab.classList.add('sous-tension'); tab.dataset.mode=k; etat.textContent=services[k].t; bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k)); const v=services[k]; fiche.className='fiche fiche-anim'; fiche.innerHTML=`<span class="fiche-ico" aria-hidden="true">${v.ico}</span><h2>${v.t}</h2><p>${v.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;};
+    const choisir=k=>{tab.classList.add('sous-tension'); tab.dataset.mode=k; etat.textContent=services[k].t; bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k)); const v=services[k]; fiche.className='fiche fiche-anim'; fiche.innerHTML=`<p>${v.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;};
     bts.forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.s)));
     if(premiere && !calme && !document.documentElement.classList.contains('deja-vu')) setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('clim');},1200); else choisir('clim');
   }
@@ -157,7 +152,9 @@ document.addEventListener('click',e=>{
 });
 addEventListener('popstate',()=>aller(location.href,false));
 document.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(a && new URL(a.href).origin===location.origin) charger(a.href.split('#')[0]).catch(()=>{});});
-
+const majT=()=>{const h=document.documentElement; const max=Math.max(1,h.scrollHeight-innerHeight); h.style.setProperty('--t',Math.min(1,scrollY/max).toFixed(3));};
+addEventListener('scroll',majT,{passive:true}); addEventListener('resize',majT); majT();
+new MutationObserver(majT).observe(document.body,{childList:true});
 </script>
 </body>
 </html>

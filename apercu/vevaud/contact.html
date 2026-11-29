@@ -8,12 +8,12 @@
 <meta name="description" content="Demandez un devis à Vevaud Delta Services, à Limoges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=optional" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1c2b'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%237fd3f2'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=optional" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f8fd8'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%23ef7d32'/%3E%3C/svg%3E">
 <meta property="og:title" content="Contact · Vevaud Delta Services">
 <meta property="og:description" content="Demandez un devis à Vevaud Delta Services, à Limoges.">
-<meta name="theme-color" content="#0a1c2b">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="theme-color" content="#f6f9fb">
+<link rel="stylesheet" href="style.css?v=10">
 <script>try{if(sessionStorage.getItem("vu"))document.documentElement.classList.add("deja-vu");sessionStorage.setItem("vu","1")}catch(e){}</script>
 </head>
 <body>
@@ -27,14 +27,17 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <div class="bande-thermique" aria-hidden="true"><span class="curseur-t"></span></div>
 </header>
 <main>
-<section class="entete-page"><div class="conteneur"><h1>Contact</h1><p>Décrivez votre projet, nous vous recontactons.</p></div></section><section class="bloc"><div class="conteneur contact">
-  <div>
-    <h2 class="moyen">Nos coordonnées</h2>
-    <div class="coordonnees"><p>60 avenue du Général René Chambe<br>87100 Limoges</p><p><a href="tel:+33555480541">05 55 48 05 41</a></p><p>[Horaires d'ouverture à compléter avec vous]</p></div>
-    <h2 class="moyen" style="margin-top:40px">Zone d'intervention</h2>
-    <p class="texte">Limoges [et communes à préciser avec vous].</p>
+<section class="tete-page chaud"><div class="conteneur"><h1>Contact</h1><p>Décrivez votre projet, nous vous recontactons.</p></div></section><section class="bloc"><div class="conteneur contact">
+  <div class="coord">
+    <h2 class="titre-sec">Nous trouver</h2>
+    <p>60 avenue du Général René Chambe<br>87100 Limoges</p>
+    <p><a class="tel-grand" href="tel:+33555480541">05 55 48 05 41</a></p>
+    <p class="trou">[Horaires d'ouverture à compléter avec vous]</p>
+    <h3>Zone d'intervention</h3>
+    <p>Limoges <span class="trou">[et communes à préciser avec vous]</span>.</p>
   </div>
   <form onsubmit="event.preventDefault(); this.classList.add('envoye');">
     <div class="succes" role="status"><b>Demande envoyée</b><span>Dans le vrai site, ce message arrivera directement dans votre boîte e-mail.</span></div>
@@ -44,7 +47,7 @@
     <label>Votre e-mail<input name="email" type="email" autocomplete="email"></label>
     <label>Type d'intervention<select name="type"><option>Climatisation</option><option>Pompe à chaleur</option><option>Électricité</option><option>Plomberie</option><option>Autre</option></select></label>
     <label>Votre projet en quelques mots<textarea name="message"></textarea></label>
-    <button class="bouton violet" type="submit">Envoyer ma demande</button>
+    <button class="bouton" type="submit">Envoyer ma demande</button>
   </form>
 </div></section>
 </main>
@@ -77,7 +80,7 @@ function lancerPage(premiere){
   const tab=document.getElementById('tableau');
   if(tab){
     const fiche=document.getElementById('fiche'), etat=document.getElementById('etat'), bts=[...tab.querySelectorAll('.dj[data-s]')];
-    const choisir=k=>{tab.classList.add('sous-tension'); tab.dataset.mode=k; etat.textContent=services[k].t; bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k)); const v=services[k]; fiche.className='fiche fiche-anim'; fiche.innerHTML=`<span class="fiche-ico" aria-hidden="true">${v.ico}</span><h2>${v.t}</h2><p>${v.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;};
+    const choisir=k=>{tab.classList.add('sous-tension'); tab.dataset.mode=k; etat.textContent=services[k].t; bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k)); const v=services[k]; fiche.className='fiche fiche-anim'; fiche.innerHTML=`<p>${v.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;};
     bts.forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.s)));
     if(premiere && !calme && !document.documentElement.classList.contains('deja-vu')) setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('clim');},1200); else choisir('clim');
   }
@@ -133,7 +136,9 @@ document.addEventListener('click',e=>{
 });
 addEventListener('popstate',()=>aller(location.href,false));
 document.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(a && new URL(a.href).origin===location.origin) charger(a.href.split('#')[0]).catch(()=>{});});
-
+const majT=()=>{const h=document.documentElement; const max=Math.max(1,h.scrollHeight-innerHeight); h.style.setProperty('--t',Math.min(1,scrollY/max).toFixed(3));};
+addEventListener('scroll',majT,{passive:true}); addEventListener('resize',majT); majT();
+new MutationObserver(majT).observe(document.body,{childList:true});
 </script>
 </body>
 </html>
