@@ -168,7 +168,7 @@ form small { color:var(--gris); font-size:13px; }
 @media (max-width:520px) { .rail { grid-template-columns:repeat(3,1fr); } .rail .dj.diff { display:none; } }
 
 /* ===== Fluidité ===== */
-@view-transition { navigation: auto; }
+/* transitions gérées par le script de navigation */
 ::view-transition-old(root) { animation: vt-sort .22s ease-in both; }
 ::view-transition-new(root) { animation: vt-entre .38s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes vt-sort { to { opacity: 0; transform: translateY(-10px); } }
@@ -229,7 +229,6 @@ header.defile .burger { background: #fff; border-color: var(--ligne); } header.d
 @media (max-width: 900px) { .facade svg { height: 40%; } }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   .ouverture-grille > div:first-child > *, .tableau, .entete-page h1, .entete-page p { animation: none; }
 }
 
