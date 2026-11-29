@@ -97,6 +97,8 @@
 const burger=document.querySelector('.burger'), menu=document.getElementById('menu'), entete=document.getElementById('entete');
 const fermerMenu=()=>{menu.classList.remove('ouvert'); burger.classList.remove('croix'); burger.setAttribute('aria-expanded',false); burger.setAttribute('aria-label','Ouvrir le menu');};
 burger.addEventListener('click',()=>{const o=!menu.classList.contains('ouvert'); if(!o) return fermerMenu(); menu.classList.add('ouvert'); burger.classList.add('croix'); burger.setAttribute('aria-expanded',true); burger.setAttribute('aria-label','Fermer le menu');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('ouvert')){fermerMenu(); burger.focus();}});
+document.addEventListener('click',e=>{if(menu.classList.contains('ouvert') && !e.target.closest('#menu,.burger')) fermerMenu();});
 const surDefile=()=>entete.classList.toggle('defile',window.scrollY>40);
 addEventListener('scroll',surDefile,{passive:true});
 const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,7 +117,7 @@ function lancerPage(premiere){
     const fiche=document.getElementById('fiche'), etat=document.getElementById('etat'), bts=[...tab.querySelectorAll('.dj[data-s]')];
     const choisir=k=>{tab.classList.add('sous-tension'); etat.textContent='Sous tension'; bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k)); const v=services[k]; fiche.className='fiche fiche-anim'; fiche.innerHTML=`<h2>${v.t}</h2><p>${v.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;};
     bts.forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.s)));
-    if(premiere && !document.documentElement.classList.contains('deja-vu')) setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('lumiere');},1200); else choisir('lumiere');
+    if(premiere && !calme && !document.documentElement.classList.contains('deja-vu')) setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('lumiere');},1200); else choisir('lumiere');
   }
   const facade=document.getElementById('facade');
   if(facade){
@@ -153,6 +155,7 @@ async function aller(url, ajouterHistorique){
     const cible=ancre && document.querySelector(ancre);
     cible ? cible.scrollIntoView() : window.scrollTo(0,0);
     fermerMenu(); lancerPage(false);
+    const titre=document.querySelector('main h1'); if(titre && !cible){ titre.setAttribute('tabindex','-1'); titre.focus({preventScroll:true}); }
   };
   if(document.startViewTransition && !calme) document.startViewTransition(echanger); else echanger();
 }
