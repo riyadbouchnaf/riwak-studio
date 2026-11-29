@@ -8,8 +8,9 @@
 <meta name="description" content="Art'Électricité, électricité générale à Angers et alentours : neuf et rénovation, tertiaire, éclairage, domotique et bornes de recharge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<script>try{if(sessionStorage.getItem("vu"))document.documentElement.classList.add("deja-vu");sessionStorage.setItem("vu","1")}catch(e){}</script>
 </head>
 <body>
 <p class="apercu">Aperçu préparé par <a href="https://riwakstudio.fr">Riwak Studio</a> pour Art'Électricité. Ces pages ne sont pas publiques et ne seront pas gardées sans votre accord.</p>
@@ -115,7 +116,7 @@ const services={
 const tab=document.getElementById('tableau'),fiche=document.getElementById('fiche'),etat=document.getElementById('etat'),bts=[...tab.querySelectorAll('.dj[data-s]')];
 function choisir(k){tab.classList.add('sous-tension');etat.textContent='Sous tension';bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));const s=services[k];fiche.className='fiche fiche-anim';fiche.innerHTML=`<h2>${s.t}</h2><p>${s.x}</p><a class="lien-fort" href="services.html#${k}">En savoir plus</a>`;}
 bts.forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.s)));
-setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('lumiere');},1200);
+if(document.documentElement.classList.contains('deja-vu'))choisir('lumiere'); else setTimeout(()=>{if(!tab.classList.contains('sous-tension'))choisir('lumiere');},1200);
 </script>
 </body>
 </html>

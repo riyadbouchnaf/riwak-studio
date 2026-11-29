@@ -232,3 +232,6 @@ header.defile .burger { background: #fff; border-color: var(--ligne); } header.d
   @view-transition { navigation: none; }
   .ouverture-grille > div:first-child > *, .tableau, .entete-page h1, .entete-page p { animation: none; }
 }
+
+/* Pas de rejeu des animations d'arrivée quand on change de page */
+.deja-vu .ouverture-grille > div:first-child > *, .deja-vu .tableau, .deja-vu .entete-page h1, .deja-vu .entete-page p { animation: none; }
