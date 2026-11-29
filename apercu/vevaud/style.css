@@ -193,3 +193,13 @@ main h1:focus { outline: none; } main h1:focus-visible { outline: 3px solid var(
 .remarques li:nth-child(3) .degre { background: linear-gradient(90deg, #f4b183, var(--chaud)); }
 .photo-place { aspect-ratio: auto; height: 220px; }
 @media (max-width: 600px) { .remarques li { grid-template-columns: 1fr; } .photo-place { height: 160px; } }
+/* Avis en entier : colonnes façon mur */
+.citations { display: block; columns: 3 300px; column-gap: 20px; }
+.citations .avis-entier { break-inside: avoid; margin-bottom: 20px; background: #16293a; border-radius: 28px; padding: 28px; display: block; }
+.citations .avis-entier:first-child { background: linear-gradient(160deg, #173a57, #12283a); }
+.citations .avis-entier blockquote { font-size: 16px; line-height: 1.65; color: #e4edf4; font-weight: 400; }
+.citations .avis-entier blockquote::before { content: "“"; display: block; font-family: var(--titre); font-size: 54px; line-height: .6; color: #9fd3f5; margin-bottom: 10px; }
+.citations .avis-entier:nth-child(even) blockquote::before { color: #f4b183; }
+.citations figcaption { margin-top: 18px; font-size: 14px; color: #a9bccb; }
+.avis-source { color: #7f95a6; font-size: 13px; margin-top: 4px; }
+.grande-citation blockquote { font-size: clamp(20px, 2.6vw, 30px); line-height: 1.3; }
