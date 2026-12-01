@@ -283,3 +283,10 @@ dialog.loupe[open]::backdrop{animation:fondu .35s ease}
   .anim.vu{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sociaux{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sociaux a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .3s,color .3s}
+.pied .sociaux a{color:#f1e7da;border-color:rgba(241,231,218,.4)}
+.pied .sociaux a:hover{background:#f1e7da;color:var(--noyer)}
+.contact .sociaux a{color:var(--encre);border-color:var(--trait)}
+.contact .sociaux a:hover{background:var(--noyer);color:#f4ece1;border-color:var(--noyer)}
+.visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
