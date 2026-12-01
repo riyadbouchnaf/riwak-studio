@@ -10,8 +10,8 @@
   --laiton-clair:#d9b46a;
   --trait:#d9d2c7;
   --max:1180px;
-  --titre:"Instrument Serif", Georgia, "Times New Roman", serif;
-  --texte:"Work Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --titre:"Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --texte:"Outfit", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:92px}
@@ -290,3 +290,131 @@ dialog.loupe[open]::backdrop{animation:fondu .35s ease}
 .contact .sociaux a{color:var(--encre);border-color:var(--trait)}
 .contact .sociaux a:hover{background:var(--noyer);color:#f4ece1;border-color:var(--noyer)}
 .visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =====================================================================
+   Identité Instagram du Bâtiment Menuisier : ocre, bois clair, blanc
+   ===================================================================== */
+:root{--ocre:#966c33;--ocre-fonce:#7d5a2b;--bois:#efe4d3;--brun:#2b1d12;--or:#b08a4a;--creme:#fbf3e4}
+body{background:#fff;color:var(--brun)}
+h1,h2,h3{font-weight:400;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+h1{font-size:clamp(3.2rem,8vw,6.6rem)}
+h2{font-size:clamp(2.4rem,5vw,4rem)}
+h3{font-size:1.65rem;line-height:1}
+.sur{color:var(--ocre-fonce);letter-spacing:.02em}
+.trou{border-color:var(--ocre)}
+
+/* En-tête clair avec le vrai logo */
+#entete{background:rgba(255,255,255,.96);color:var(--brun);border-bottom:1px solid #eadfcd}
+#entete.defile{box-shadow:0 8px 30px rgba(43,29,18,.08)}
+.logo{color:var(--brun)}
+.logo .vrai-logo{height:52px;width:auto}
+.logo .nom{display:none}
+.pied .logo .vrai-logo{height:64px;filter:brightness(1.25)}
+#menu a{color:var(--brun)}
+#menu a:hover{color:var(--ocre-fonce);background:var(--bois)}
+#menu a[aria-current=page]{color:var(--ocre-fonce)}
+#menu a[aria-current=page]::after{background:var(--ocre)}
+.appel{border-color:var(--ocre);color:var(--ocre-fonce)}
+.appel:hover{background:var(--ocre);color:#fff}
+@media (max-width:919px){
+  .burger{border-color:#d8c9b2}
+  .burger span{background:var(--brun)}
+  #menu{background:#fff;border-bottom-color:#eadfcd}
+  #menu a{border-bottom-color:#f1e8db}
+}
+
+/* Boutons */
+.bouton{background:var(--ocre);border-color:var(--ocre);color:#fff}
+.bouton:hover{background:var(--ocre-fonce);border-color:var(--ocre-fonce)}
+.bouton.sombre{background:var(--ocre);border-color:var(--ocre);color:#fff}
+.bouton.sombre:hover{background:var(--brun);border-color:var(--brun)}
+.panneau .bouton,.fin .bouton,.bande-texte .bouton{background:#fff;border-color:#fff;color:var(--brun)}
+.panneau .bouton:hover,.fin .bouton:hover,.bande-texte .bouton:hover{background:var(--creme)}
+.bouton.clair{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.bouton.clair:hover{background:#fff;color:var(--brun)}
+
+/* Héros en deux panneaux, comme leurs publications */
+.heros{display:grid;min-height:min(88vh,800px);background:var(--ocre);color:#fff;align-items:stretch}
+@media (min-width:920px){.heros{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+.heros::before{display:none}
+.panneau{position:relative;display:flex;flex-direction:column;justify-content:center;padding:56px max(24px,calc((100vw - var(--max))/2)) 56px max(24px,calc((100vw - var(--max))/2));padding-right:48px;overflow:hidden}
+@media (max-width:919px){.panneau{padding:48px 22px 40px}}
+.panneau .filet{display:block;width:92px;height:2px;background:rgba(255,255,255,.85);margin:0 0 26px}
+.panneau .sur{color:var(--creme)}
+.panneau h1{color:#fff;margin-bottom:.35em}
+.panneau .chapeau{color:#fbf1e2;font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:46ch}
+.heros-photo{position:relative;min-height:420px;overflow:hidden;background:#d9c7ac}
+.heros-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heros .epure{position:absolute;right:auto;left:-180px;top:50%;transform:translateY(-50%);width:520px;opacity:.35;z-index:0}
+.heros .epure ellipse,.heros .epure line{stroke:#fff}
+.heros .epure text{display:none}
+.panneau>*{position:relative;z-index:1}
+.legende-photo{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:no-preference){
+  .heros-photo>img{transform:scale(var(--z,1)) translateY(var(--py,0px))}
+  html:not(.deja-vu) .heros-photo>img{animation:respire 2.6s cubic-bezier(.2,.7,.2,1) both}
+  .panneau>*{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
+  .panneau>*:nth-child(3){animation-delay:.06s}.panneau>*:nth-child(4){animation-delay:.12s}.panneau>*:nth-child(5){animation-delay:.18s}.panneau>*:nth-child(6){animation-delay:.24s}
+  html.deja-vu .panneau>*{animation:none}
+}
+
+/* Sections */
+.bloc{background:#fff}
+.bloc.blanc{background:var(--bois)}
+.bloc.sombre{background:var(--ocre);color:#fff}
+.bloc.sombre .sur{color:var(--creme)}
+.bloc.sombre p{color:#fbf1e2}
+.etabli,.etabli li{border-color:#eadfcd}
+.etabli a{text-decoration-color:var(--ocre)}
+.etabli li:hover{background:var(--bois)}
+.distinctions{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.35)}
+.distinction{background:var(--ocre)}
+.distinction time{color:#fff;font-family:var(--titre);font-size:3.4rem}
+.distinction h3{color:#fff}
+.distinction p{color:#fbf1e2}
+.bande{background:var(--ocre);color:#fff}
+.bande-texte p{color:#fbf1e2}
+.bande-texte .sur{color:var(--creme)}
+.avis{border-color:#eadfcd;border-top:3px solid var(--ocre)}
+.avis:first-child blockquote{font-family:var(--texte);font-weight:500;font-size:clamp(1.1rem,1.8vw,1.3rem);line-height:1.5}
+.note b{font-family:var(--titre)}
+.etoiles{color:var(--ocre)}
+.refs h3{border-bottom-color:var(--ocre)}
+.refs li{border-bottom-color:#eadfcd}
+.fin{background:var(--ocre);color:#fff;border-top:0}
+.fin h2{color:#fff}
+.fin p{color:#fbf1e2}
+
+/* Pages intérieures */
+.tete-page{background:var(--ocre);color:#fff;position:relative;overflow:hidden}
+.tete-page h1{color:#fff}
+.tete-page p{color:#fbf1e2}
+.fil,.fil a{color:#f3e3c8}
+.tete-page::after{content:"";position:absolute;right:-120px;top:50%;width:420px;height:300px;transform:translateY(-50%);border:1.5px solid rgba(255,255,255,.35);border-radius:50%;box-shadow:0 0 0 46px transparent,0 0 0 47.5px rgba(255,255,255,.25)}
+.chiffres-locaux{background:#eadfcd;border-color:#eadfcd}
+.chiffres-locaux b{font-family:var(--titre);font-size:2rem;color:var(--ocre-fonce)}
+.label{border-color:#eadfcd;border-top-color:var(--ocre)}
+.type{border-color:#eadfcd}
+.filtres button{border-color:#e2d5c1}
+.filtres button[aria-pressed=true]{background:var(--ocre);border-color:var(--ocre);color:#fff}
+.galerie figcaption{background:#fff}
+.galerie button{background:var(--bois)}
+.tel-grand{font-family:var(--titre);font-size:clamp(2.2rem,5vw,3rem);color:var(--brun)}
+.tel-grand:hover{color:var(--ocre-fonce)}
+form{border-color:#eadfcd}
+input:focus,select:focus,textarea:focus{outline-color:rgba(150,108,51,.3);border-color:var(--ocre)}
+.succes b{font-family:var(--titre);font-size:2rem}
+.contact .sociaux a:hover{background:var(--ocre);border-color:var(--ocre)}
+
+/* Pied */
+.pied{background:var(--brun);color:#cdbda6}
+.appel-mobile{background:var(--ocre);color:#fff}
+.vrai-logo.blanc{filter:brightness(0) invert(1);height:80px;width:auto;margin-bottom:22px}
+.pied .vrai-logo.blanc{height:72px;margin-bottom:0;filter:brightness(0) invert(.92)}
+.heros .legende-photo{position:absolute;right:16px;bottom:14px;margin:0}
+@media (max-width:919px){.heros .vrai-logo.blanc{height:64px}.heros-photo{min-height:340px}}
+.logo .vrai-logo{height:56px}
+.logo-pied{display:inline-flex;background:#fff;padding:10px 14px;border-radius:6px}
+.logo-pied .vrai-logo{height:60px;filter:none}
+.heros .epure{opacity:.22;left:-220px;top:auto;bottom:-140px;transform:none}
+@media (max-width:919px){.heros .epure{display:none}}
