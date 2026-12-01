@@ -10,7 +10,7 @@
   --laiton-clair:#d9b46a;
   --trait:#d9d2c7;
   --max:1180px;
-  --titre:"Young Serif", Georgia, "Times New Roman", serif;
+  --titre:"Instrument Serif", Georgia, "Times New Roman", serif;
   --texte:"Work Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,10 +20,10 @@ body{margin:0;background:var(--chaux);color:var(--encre);font-family:var(--texte
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--laiton);outline-offset:3px;border-radius:3px}
-h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.1;margin:0 0 .5em;letter-spacing:-.005em}
-h1{font-size:clamp(2.5rem,7vw,5.2rem)}
-h2{font-size:clamp(1.8rem,3.8vw,2.9rem)}
-h3{font-size:1.3rem}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.02;margin:0 0 .45em;letter-spacing:-.015em}
+h1{font-size:clamp(3rem,8.5vw,6.4rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+h3{font-size:1.55rem}
 p{margin:0 0 1em;max-width:66ch}
 .conteneur{width:min(100% - 40px,var(--max));margin-inline:auto}
 .trou{display:inline-block;background:#fff6d8;border:1px dashed #b8893b;color:#5a4410;padding:.15em .5em;border-radius:4px;font-size:.95em}
