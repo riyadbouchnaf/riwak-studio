@@ -8,12 +8,12 @@
 <meta name="description" content="Escaliers, meubles, bibliothèques, agencements et détails sculptés réalisés par l'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1511'/%3E%3Crect x='4.5' y='4.5' width='23' height='23' fill='none' stroke='%23d9b46a' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%23d9b46a'%3EBM%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Réalisations · Le Bâtiment Menuisier">
 <meta property="og:description" content="Escaliers, meubles, bibliothèques, agencements et détails sculptés réalisés par l'atelier.">
 <meta name="theme-color" content="#1d1511">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{if(sessionStorage.getItem("vu-bm"))document.documentElement.classList.add("deja-vu");sessionStorage.setItem("vu-bm","1")}catch(e){}</script>
 </head>
 <body>
@@ -57,6 +57,18 @@ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- Galerie : filtres et loupe ---- */
 function lancerPage(){
   surDefile();
+  /* apparitions douces */
+  if(!calme && 'IntersectionObserver' in window){
+    const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu'); obs.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main .bloc .conteneur>*, .etabli li, .distinction, .avis, .galerie figure, .type, .label, .chiffres-locaux div, .refs>div, .bande-texte>*, .fin .conteneur>*').forEach(el=>{
+      if(el.closest('.etabli')!==null && !el.matches('li')) return;
+      const freres=[...el.parentElement.children]; el.style.setProperty('--d',(Math.min(freres.indexOf(el),6)*0.07)+'s');
+      el.classList.add('anim'); obs.observe(el);
+    });
+  }
+  /* photo d'accueil : léger glissement au défilement */
+  const ph=document.querySelector('.heros>img');
+  if(ph && !calme){ const f=()=>{const y=Math.min(window.scrollY,800); ph.style.setProperty('--py',(y*0.18)+'px');}; addEventListener('scroll',f,{passive:true}); f(); }
   const gal=document.getElementById('galerie');
   if(!gal) return;
   const cases=[...gal.querySelectorAll('figure')], boutons=[...document.querySelectorAll('.filtres button')];
@@ -66,7 +78,7 @@ function lancerPage(){
   }));
   const loupe=document.getElementById('loupe'), li=loupe.querySelector('img'), lp=loupe.querySelector('p');
   let i=0; const visibles=()=>cases.filter(f=>!f.hidden);
-  const montrer=f=>{const im=f.querySelector('img'); li.src=im.src; li.alt=im.alt; lp.textContent=f.querySelector('figcaption').textContent;};
+  const montrer=f=>{const im=f.querySelector('img'); li.style.opacity=0; li.onload=()=>li.style.opacity=1; li.src=im.src; li.alt=im.alt; lp.textContent=f.querySelector('figcaption').textContent;};
   cases.forEach(f=>f.querySelector('button').addEventListener('click',()=>{i=visibles().indexOf(f); montrer(f); loupe.showModal();}));
   const pas=d=>{const v=visibles(); i=(i+d+v.length)%v.length; montrer(v[i]);};
   loupe.querySelector('.prec').onclick=()=>pas(-1); loupe.querySelector('.suiv').onclick=()=>pas(1); loupe.querySelector('.fermer').onclick=()=>loupe.close();
