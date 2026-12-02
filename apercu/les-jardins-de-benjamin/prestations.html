@@ -80,7 +80,6 @@ function lancerPage(){
   document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault(); const m=f.querySelector('.form-msg'); m.hidden=false; m.focus();}));
   extras.forEach(fn=>fn());
 }
-lancerPage();
 const cache={};
 const charger=url=>cache[url]||(cache[url]=fetch(url).then(r=>{if(!r.ok) throw 0; return r.text();}));
 async function aller(url, ajouter){
@@ -117,6 +116,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('popstate',()=>aller(location.href,false));
 document.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(a&&new URL(a.href).origin===location.origin) charger(a.href).catch(()=>{});});
-</script>
+
+lancerPage();</script>
 </body>
 </html>

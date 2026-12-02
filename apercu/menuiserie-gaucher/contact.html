@@ -93,7 +93,6 @@ function lancerPage(){
   document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault(); const m=f.querySelector('.form-msg'); m.hidden=false; m.focus();}));
   extras.forEach(fn=>fn());
 }
-lancerPage();
 const cache={};
 const charger=url=>cache[url]||(cache[url]=fetch(url).then(r=>{if(!r.ok) throw 0; return r.text();}));
 async function aller(url, ajouter){
@@ -137,6 +136,7 @@ extras.push(()=>{const g=document.getElementById('galerie'); if(!g) return;
  bs.forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.cat)));
  const h=location.hash.slice(1); if(h&&bs.some(b=>b.dataset.cat===h)) choisir(h);
  document.querySelectorAll('[data-loupe][role=button]').forEach(f=>f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}}));
-});</script>
+});
+lancerPage();</script>
 </body>
 </html>
