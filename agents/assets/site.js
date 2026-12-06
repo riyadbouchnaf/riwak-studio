@@ -1,6 +1,25 @@
 /* Riwak Agents — navigation fluide, menu mobile, en-tête */
 (function () {
   var doc = document.documentElement;
+  doc.classList.add('js');
+
+  // Apparition douce des blocs au défilement
+  var SELECTION = 'main h2, main .intro, .etape, .liste li, .agent, .offre, .jalon, .faq details, .appel, .courrier, .texte-long > *, .formulaire';
+  var observateur = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); observateur.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  function preparerRevele() {
+    var groupes = {};
+    document.querySelectorAll(SELECTION).forEach(function (el) {
+      if (el.closest('.heros')) return;                 // le haut de page a déjà son animation
+      el.classList.add('revele');
+      var parent = el.parentElement;                    // léger décalage entre éléments voisins
+      var i = groupes[parent && parent.className] = ((groupes[parent && parent.className] || 0) + 1);
+      el.style.setProperty('--delai', Math.min(i - 1, 4) * 0.08 + 's');
+      if (observateur) observateur.observe(el); else el.classList.add('vu');
+    });
+  }
+  preparerRevele();
 
   // Animation d'arrivée : une seule fois par visite
   try {
@@ -66,6 +85,7 @@
     var actuelle = document.querySelector('meta[name="description"]');
     if (desc && actuelle) actuelle.setAttribute('content', desc.getAttribute('content'));
     marquerActif();
+    preparerRevele();
     fermerMenu();
     var cible = hash && document.getElementById(hash.slice(1));
     if (cible) cible.scrollIntoView(); else window.scrollTo(0, 0);

@@ -238,3 +238,55 @@ a.agent:hover { transform: translateY(-3px); box-shadow: var(--ombre); color: in
   /* l'en-tête (flou) sert de repère au menu : on fixe sa hauteur pour qu'il couvre bien l'écran */
   .menu { bottom: auto; height: calc(100vh - 84px); height: calc(100dvh - 84px); overflow-y: auto; }
 }
+
+/* =====================================================================
+   Version « smooth » : mouvements doux inspirés de la première version
+   ===================================================================== */
+:root { --doux-courbe: cubic-bezier(.2, .7, .2, 1); }
+
+/* Apparition au défilement (déclenchée par site.js) */
+.js .revele { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--doux-courbe), transform .9s var(--doux-courbe); transition-delay: var(--delai, 0s); }
+.js .revele.vu { opacity: 1; transform: none; }
+
+/* En-tête qui se réduit en descendant */
+.entete .conteneur { transition: height .35s var(--doux-courbe); }
+.entete.defile .conteneur { height: 68px; }
+.entete .marque svg { transition: transform .35s var(--doux-courbe); }
+.entete.defile .marque svg { transform: scale(.9); }
+@media (max-width: 860px) { .entete.defile .conteneur { height: 84px; } }
+
+/* Visuels qui flottent doucement */
+@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.flotte { animation: flotte 6s ease-in-out infinite; }
+.flotte.f2 { animation-delay: 1.4s; }
+.flotte.f3 { animation-delay: 2.6s; }
+
+/* Logo d'Écho qui « respire », avec des ondes */
+@keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes onde { 0% { transform: scale(.7); opacity: .45; } 100% { transform: scale(1.6); opacity: 0; } }
+.logo-vivant { position: relative; width: 56px; height: 56px; flex: none; }
+.logo-vivant svg { position: relative; z-index: 1; width: 56px; height: 56px; animation: respire 6s ease-in-out infinite; }
+.logo-vivant::before, .logo-vivant::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--vert); animation: onde 4s ease-out infinite; }
+.logo-vivant::after { animation-delay: 2s; }
+.logo-vivant.petit, .logo-vivant.petit svg { width: 30px; height: 30px; }
+.expediteur { display: flex; align-items: center; gap: 12px; }
+
+/* Survols plus doux */
+.carte, .offre, .jalon, .agent { transition: transform .45s var(--doux-courbe), box-shadow .45s var(--doux-courbe), border-color .3s; }
+.heros .carte:hover, .offre:hover, .jalon:hover { transform: translateY(-4px); box-shadow: 0 26px 50px rgba(31, 77, 58, .14); }
+a.agent:hover { transform: translateY(-6px); }
+.bouton { transition: background .25s, transform .25s var(--doux-courbe), box-shadow .25s; }
+.bouton:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(31, 77, 58, .18); }
+.etape .scene { transition: transform .5s var(--doux-courbe); }
+.etape:hover .scene { transform: scale(1.02); }
+
+/* Transition entre les pages : fondu glissé */
+@keyframes sortie { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes entree { from { opacity: 0; transform: translateY(14px); } }
+::view-transition-old(root) { animation: sortie .22s ease-in both; }
+::view-transition-new(root) { animation: entree .45s var(--doux-courbe) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .revele { opacity: 1; transform: none; }
+  .logo-vivant::before, .logo-vivant::after { display: none; }
+}
