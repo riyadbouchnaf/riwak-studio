@@ -1,0 +1,103 @@
+/* Riwak Agents — navigation fluide, menu mobile, en-tête */
+(function () {
+  var doc = document.documentElement;
+
+  // Animation d'arrivée : une seule fois par visite
+  try {
+    if (!sessionStorage.getItem('ra-vu')) { doc.classList.add('arrivee'); sessionStorage.setItem('ra-vu', '1'); }
+  } catch (e) {}
+
+  // En-tête : ombre au défilement
+  var entete = document.querySelector('.entete');
+  function ombre() { if (entete) entete.classList.toggle('defile', window.scrollY > 8); }
+  window.addEventListener('scroll', ombre, { passive: true });
+  ombre();
+
+  // Menu mobile
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('menu');
+  function fermerMenu() {
+    if (!menu) return;
+    menu.classList.remove('ouvert');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var ouvert = menu.classList.toggle('ouvert');
+      burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      document.body.style.overflow = ouvert ? 'hidden' : '';
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
+  }
+
+  // Lien actif dans le menu
+  function marquerActif() {
+    var page = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('#menu a').forEach(function (a) {
+      var cible = (a.getAttribute('href') || '').split('#')[0] || 'index.html';
+      if (cible === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  marquerActif();
+
+  // Navigation sans rechargement entre les pages du site
+  var cache = {};
+  function interne(a) {
+    if (!a || a.target || a.hasAttribute('download')) return false;
+    var href = a.getAttribute('href') || '';
+    if (!/^[a-z0-9-]+\.html(#.*)?$/i.test(href)) return false;   // seulement les pages du site (ex. tarifs.html)
+    return true;
+  }
+  function charger(url) {
+    if (!cache[url]) cache[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+    return cache[url];
+  }
+  function remplacer(html, url, hash) {
+    var nouveau = new DOMParser().parseFromString(html, 'text/html');
+    var main = nouveau.querySelector('main');
+    if (!main) throw new Error('pas de main');
+    document.querySelector('main').replaceWith(main);
+    document.title = nouveau.title;
+    var desc = nouveau.querySelector('meta[name="description"]');
+    var actuelle = document.querySelector('meta[name="description"]');
+    if (desc && actuelle) actuelle.setAttribute('content', desc.getAttribute('content'));
+    marquerActif();
+    fermerMenu();
+    var cible = hash && document.getElementById(hash.slice(1));
+    if (cible) cible.scrollIntoView(); else window.scrollTo(0, 0);
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+  }
+  function aller(url, ajouter) {
+    var hash = url.indexOf('#') !== -1 ? url.slice(url.indexOf('#')) : '';
+    var page = url.split('#')[0];
+    return charger(page).then(function (html) {
+      var faire = function () { remplacer(html, page, hash); };
+      if (document.startViewTransition) document.startViewTransition(faire); else faire();
+      if (ajouter) history.pushState({}, '', url);
+    }).catch(function () { location.href = url; });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!interne(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    var href = a.getAttribute('href');
+    var page = href.split('#')[0];
+    var actuelle = location.pathname.split('/').pop() || 'index.html';
+    if (page === actuelle && href.indexOf('#') !== -1) { fermerMenu(); return; }   // ancre sur la même page
+    e.preventDefault();
+    aller(href, true);
+  });
+  window.addEventListener('popstate', function () {
+    var page = location.pathname.split('/').pop() || 'index.html';
+    aller(page + location.hash, false);
+  });
+  // Préchargement au survol
+  document.addEventListener('mouseover', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (interne(a)) charger(a.getAttribute('href').split('#')[0]).catch(function () {});
+  });
+})();

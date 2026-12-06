@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Écho · Riwak Agents</title>
+<style>
+  @font-face { font-family:'Figtree'; font-weight:400; font-display:swap; src:url('../fonts/figtree-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Figtree'; font-weight:600; font-display:swap; src:url('../fonts/figtree-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Newsreader'; font-weight:500; font-display:swap; src:url('../fonts/newsreader-latin-500-normal.woff2') format('woff2'); }
+  :root { --fond:#F7F5F0; --vert:#1F4D3A; --texte:#22281F; --doux:#3E4639; --ligne:#E4DED1; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--fond); color:var(--texte);
+         font-family: 'Figtree', Arial, sans-serif; padding:24px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:40px 36px;
+           max-width:480px; width:100%; box-shadow:0 10px 30px rgba(34,40,31,.06); }
+  .marque { display:flex; align-items:center; gap:10px; font-family:Arial,Helvetica,sans-serif;
+            font-size:15px; font-weight:bold; color:var(--vert); margin-bottom:28px; }
+  .logo { width:28px; height:28px; border-radius:50%; background:var(--vert); display:flex;
+          align-items:center; justify-content:center; gap:3px; }
+  .logo i { display:block; width:4px; height:11px; border-radius:3px; background:#fff; }
+  h1 { font-family:'Newsreader', Georgia, serif; font-weight:500; color:var(--vert); font-size:32px; margin:0 0 12px; line-height:1.2; }
+  p { font-size:17px; line-height:1.6; color:var(--doux); margin:0; }
+  .attente h1::after { content:"…"; }
+  .icone { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+           font-family:Arial,sans-serif; font-size:24px; margin-bottom:18px; background:#E8F0EB; color:var(--vert); }
+  .icone.erreur { background:#F6E9E4; color:#8A3B22; }
+  .pied { margin-top:28px; padding-top:18px; border-top:1px solid var(--ligne); font-size:14px; }
+  .pied a { color:var(--vert); }
+</style>
+</head>
+<body>
+  <main class="carte attente" id="carte">
+    <div class="marque"><span class="logo"><i></i><i></i></span>Écho · Riwak Agents</div>
+    <div class="icone" id="icone" hidden></div>
+    <h1 id="titre">Un instant</h1>
+    <p id="texte">Écho traite votre demande.</p>
+    <p class="pied">Une question ? <a href="mailto:contact@riwakstudio.fr">contact@riwakstudio.fr</a></p>
+  </main>
+<script>
+  // Adresse de l'application Écho (Apps Script, URL qui finit par /exec)
+  var URL_ECHO = 'https://script.google.com/macros/s/AKfycbxRHVWoxGH4xYNmYE42JQXjz_e9UEd6uvRz0x4NHdhm7RwNSZAbmjwj8lIQPLkyUb2F/exec';
+
+  (function () {
+    var carte = document.getElementById('carte');
+    var titre = document.getElementById('titre');
+    var texte = document.getElementById('texte');
+    var icone = document.getElementById('icone');
+    function afficher(t, x, ok) {
+      carte.classList.remove('attente');
+      titre.textContent = t;
+      texte.textContent = x;
+      icone.hidden = false;
+      icone.textContent = ok ? '✓' : '!';
+      if (!ok) icone.classList.add('erreur');
+    }
+    var q = window.location.search;
+    if (!q || q.indexOf('id=') === -1) { afficher('Lien incomplet', 'Ce lien ne contient pas toutes les informations nécessaires.', false); return; }
+    // credentials: 'omit' : aucune connexion Google n'est envoyée, donc pas de bug des comptes multiples
+    fetch(URL_ECHO + q + '&format=json', { credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var ok = /envoyée|noté|arrêté/i.test(d.titre);
+        afficher(d.titre, d.texte, ok);
+      })
+      .catch(function () {
+        afficher('Petit souci', 'Écho n\'a pas pu traiter la demande. Réessayez dans un instant, ou écrivez-nous à contact@riwakstudio.fr.', false);
+      });
+  })();
+</script>
+</body>
+</html>
