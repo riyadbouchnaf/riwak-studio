@@ -290,3 +290,58 @@ a.agent:hover { transform: translateY(-6px); }
   .js .revele { opacity: 1; transform: none; }
   .logo-vivant::before, .logo-vivant::after { display: none; }
 }
+
+/* =====================================================================
+   La mascotte d'Écho : sphère lumineuse en dégradé, ondes et halo
+   ===================================================================== */
+.heros { position: relative; overflow: hidden; }
+.heros::before { content: ""; position: absolute; right: -220px; top: -160px; width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 122, 85, .20) 0%, rgba(47, 122, 85, .06) 42%, rgba(247, 245, 240, 0) 70%); pointer-events: none; }
+.heros::after { content: ""; position: absolute; left: -260px; bottom: -300px; width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(176, 138, 62, .12) 0%, rgba(247, 245, 240, 0) 65%); pointer-events: none; }
+.heros .conteneur { position: relative; z-index: 1; }
+
+.scene-echo { position: relative; min-height: 470px; display: block !important; }
+.scene-echo .halo { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 122, 85, .28) 0%, rgba(47, 122, 85, .08) 45%, rgba(247, 245, 240, 0) 70%); }
+.scene-echo .sphere { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; overflow: visible; }
+.sphere .anneau { fill: none; stroke: rgba(47, 122, 85, .55); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: onde 4.5s ease-out infinite; }
+.sphere .anneau.a2 { animation-delay: 2.25s; }
+.sphere .respire-g { transform-box: fill-box; transform-origin: center; animation: respire 6s ease-in-out infinite; filter: drop-shadow(0 24px 40px rgba(31, 77, 58, .35)); }
+
+.verre { position: absolute; z-index: 2; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(31, 77, 58, .08); border-radius: 16px; padding: 16px 18px; box-shadow: 0 20px 44px rgba(31, 77, 58, .14); }
+.verre .petit { font-size: 13px; color: var(--gris); }
+.verre .fort { margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--texte); }
+.verre .fort.vert { color: var(--succes); }
+.verre.haut { right: 0; top: 18px; width: 220px; }
+.verre.bas { left: 0; bottom: 56px; width: 250px; }
+.verre.droite { right: -8px; bottom: 120px; width: 230px; display: none; }
+.mini-choix { display: flex; gap: 8px; margin-top: 10px; }
+.mini-choix span { flex: 1; text-align: center; font-size: 13px; font-weight: 600; padding: 7px; border-radius: 8px; background: #EEF1EA; }
+.mini-choix span:first-child { background: var(--vert); color: #fff; }
+.scene-echo .legende { position: absolute; left: 0; bottom: 0; }
+
+@media (min-width: 1100px) {
+  .verre.droite { display: block; }
+  .verre.haut { right: auto; left: 10px; top: 30px; }
+}
+@media (max-width: 640px) {
+  .scene-echo { min-height: 380px; }
+  .scene-echo .sphere { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  .scene-echo .halo { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
+  .verre.haut { width: 190px; top: 0; }
+  .verre.bas { width: 220px; bottom: 40px; }
+}
+
+/* Petites sphères (logo, cartes) en dégradé */
+.logo-vivant svg circle:first-of-type { fill: url(#sph-mini); }
+
+/* Appel final : halo doux */
+.appel { position: relative; overflow: hidden; background: radial-gradient(circle at 85% 20%, #2F7A55 0%, var(--vert) 45%, #143426 100%); }
+.appel > * { position: relative; z-index: 1; }
+@media (min-width: 1100px) {
+  .verre.droite { right: -8px; top: auto; bottom: 8px; }
+  .verre.bas { width: 228px; bottom: 70px; }
+  .scene-echo .legende { left: auto; right: 0; top: 0; bottom: auto; }
+}
