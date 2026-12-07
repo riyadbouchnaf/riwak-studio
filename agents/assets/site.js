@@ -21,6 +21,32 @@
   }
   preparerRevele();
 
+  // Vidéo de présentation : lecture muette quand elle est visible, bouton pour le son
+  var obsVideo = null;
+  function preparerVideo() {
+    var v = document.querySelector('.video-echo');
+    if (!v || v.dataset.pret) return;
+    v.dataset.pret = '1';
+    var cadre = v.closest('.video-cadre');
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduit) {
+      obsVideo = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (cadre.classList.contains('son')) { if (!e.isIntersecting) v.pause(); return; }
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        });
+      }, { threshold: 0.35 });
+      obsVideo.observe(v);
+    }
+    var bouton = cadre.querySelector('.video-son');
+    bouton.addEventListener('click', function () {
+      cadre.classList.add('son');
+      v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  preparerVideo();
+
   // Animation d'arrivée : une seule fois par visite
   try {
     if (!sessionStorage.getItem('ra-vu')) { doc.classList.add('arrivee'); sessionStorage.setItem('ra-vu', '1'); }
@@ -86,6 +112,7 @@
     if (desc && actuelle) actuelle.setAttribute('content', desc.getAttribute('content'));
     marquerActif();
     preparerRevele();
+    preparerVideo();
     fermerMenu();
     var cible = hash && document.getElementById(hash.slice(1));
     if (cible) cible.scrollIntoView(); else window.scrollTo(0, 0);
