@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /apercu/
+Disallow: /guide/
+Disallow: /agents/echo/
+
+Sitemap: https://riwakstudio.fr/sitemap.xml
