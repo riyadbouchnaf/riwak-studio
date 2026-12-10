@@ -580,3 +580,5 @@ button.agent:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
 @media (max-width: 860px) {
   .diapo > .conteneur, .diapo > .conteneur:not(#x) { min-height: calc(100svh - 142px); padding: 28px 24px 90px; margin: 0; border-radius: 0; }
 }
+/* La barre des agents ne suit plus quand on descend */
+.barre-agents { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fond); }
