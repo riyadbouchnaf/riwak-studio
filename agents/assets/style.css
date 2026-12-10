@@ -506,7 +506,7 @@ a.agent:hover { transform: translateY(-6px); }
 .scene-agent .verre .petit { color: rgba(255, 255, 255, .6); }
 .scene-agent .verre .fort { color: #fff; }
 .verre .fort.couleur { color: #9FE3BE; }
-#ardoise .verre .fort.couleur { color: #A9C4FF; } #relais .verre .fort.couleur { color: #FFC3A3; }
+#ardoise .verre .fort.couleur { color: #A9C4FF; } #radar .verre .fort.couleur { color: #FFC3A3; }
 .scene-agent .legende { color: rgba(255, 255, 255, .45); }
 .scene-idee text { fill: #E2C27D; } .scene-idee circle[stroke] { stroke: #E2C27D; } .scene-idee .verre .fort { color: #F3E3BF; }
 .membre span { color: #fff; } .membre span i { color: rgba(255, 255, 255, .55); }
