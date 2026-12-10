@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riwak Agents — Écho relance vos factures impayées</title>
-<meta name="description" content="Écho relance vos clients en retard de paiement, poliment et à votre nom. Vous validez chaque relance d'un clic. Rien à installer.">
+<title>Riwak Agents — Des agents IA pour les petites entreprises</title>
+<meta name="description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise. Écho relance vos factures impayées ; Ardoise et Relais arrivent bientôt.">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<meta property="og:title" content="Riwak Agents — Écho relance vos factures impayées">
-<meta property="og:description" content="Écho relance vos clients en retard de paiement, poliment et à votre nom. Vous validez chaque relance d'un clic. Rien à installer.">
+<meta property="og:title" content="Riwak Agents — Des agents IA pour les petites entreprises">
+<meta property="og:description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise.">
 <meta property="og:locale" content="fr_FR">
 </head>
 <body>
@@ -31,32 +31,175 @@
 </header>
 <main id="contenu">
 
-<section class="heros">
-  <div class="conteneur">
-    <div class="texte">
-      <h1 class="monte">Réclamer son dû,<br>sans y passer<br>ses soirées.</h1>
-      <p class="monte d1">Écho est un assistant qui relance vos clients en retard de paiement, poliment et à votre nom. Vous gardez la main à chaque étape.</p>
-      <div class="actions monte d2">
-        <a class="bouton" href="echo.html">Découvrir Écho</a>
-        <a class="bouton clair" href="tarifs.html">Voir les tarifs</a>
-      </div>
-      <p class="note monte d2">Sans engagement · Rien à installer · Une question ? <a href="mailto:contact@riwakstudio.fr">contact@riwakstudio.fr</a></p>
-    </div>
-    <div class="visuel scene-echo monte d2" aria-label="Écho, une sphère lumineuse entourée d'ondes" role="img">
-      <div class="halo" aria-hidden="true"></div>
-      <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
-        <defs><radialGradient id="sph" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#C9EBD6"/><stop offset="48%" stop-color="#2F7A55"/><stop offset="100%" stop-color="#103024"/></radialGradient></defs>
-        <circle class="anneau" cx="200" cy="200" r="190"/>
-        <circle class="anneau a2" cx="200" cy="200" r="190"/>
-        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(31,77,58,.16)" stroke-width="1.5"/>
-        <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#sph)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#FFFFFF"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#FFFFFF"/></g>
-      </svg>
-      <div class="verre flotte f2 haut"><p class="petit">Aujourd'hui</p><p class="fort">3 factures surveillées</p></div>
-      <div class="verre flotte bas"><p class="petit">Facture 038 · 1 250 €</p><p class="fort vert">Payée après 1 relance</p></div>
-      <div class="verre flotte f3 droite"><p class="petit">Message d'Écho</p><p class="fort">Envoyer le rappel n° 041 ?</p><div class="mini-choix"><span>Envoyer</span><span>Plus tard</span></div></div>
-      <p class="legende">Exemple illustratif</p>
+<section class="carrousel" aria-label="L'équipe Riwak Agents" style="--fond-actif:#F7F5F0">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#C9EBD6"/><stop offset="48%" stop-color="#2F7A55"/><stop offset="100%" stop-color="#103024"/></radialGradient>
+    <radialGradient id="g-ardoise" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#CFDCF6"/><stop offset="48%" stop-color="#2B4F9E"/><stop offset="100%" stop-color="#0B1A40"/></radialGradient>
+    <radialGradient id="g-relais" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#F5D3BD"/><stop offset="48%" stop-color="#A9461C"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
+  </defs></svg>
+
+  <div class="conteneur onglets-cadre">
+    <div class="onglets" role="group" aria-label="Choisir un agent">
+      <button type="button" class="onglet" data-aller="0" style="--c:#B08A3E"><span class="pt"></span>L'équipe</button>
+      <button type="button" class="onglet" data-aller="1" style="--c:#1F4D3A"><span class="pt"></span>Écho</button>
+      <button type="button" class="onglet" data-aller="2" style="--c:#1E3A7A"><span class="pt"></span>Ardoise<small>bientôt</small></button>
+      <button type="button" class="onglet" data-aller="3" style="--c:#8A3313"><span class="pt"></span>Relais<small>bientôt</small></button>
+      <button type="button" class="onglet" data-aller="4" style="--c:#7A5A14"><span class="pt"></span>Votre idée</button>
     </div>
   </div>
+
+  <div class="piste" tabindex="0" aria-live="polite">
+
+    <!-- 0 · L'équipe -->
+    <article class="diapo" id="equipe" data-fond="#F7F5F0" style="--c:#1F4D3A;--anneau:rgba(176,138,62,.45)" aria-label="L'équipe, 1 sur 5">
+      <div class="conteneur">
+        <div class="texte">
+          <p class="sur-titre entre">Riwak Agents</p>
+          <h1 class="entre">Des agents IA pour les petites entreprises.<br><em>Au prix d'une petite entreprise.</em></h1>
+          <p class="entre e1">Chaque agent s'occupe d'une tâche qui vous prend du temps : relancer, chiffrer, facturer. Vous prenez seulement ceux dont vous avez besoin, sans engagement.</p>
+          <div class="actions entre e2">
+            <button type="button" class="bouton" data-aller="1">Rencontrer l'équipe →</button>
+            <a class="bouton clair" href="essai.html">Essayer Écho gratuitement</a>
+          </div>
+          <p class="note entre e2">Rien à installer · Entreprise française · Glissez pour voir chaque agent</p>
+        </div>
+        <div class="visuel equipe-vue" role="img" aria-label="Les agents de l'équipe, chacun avec sa couleur">
+          <button type="button" class="membre m-echo" data-aller="1" aria-label="Voir Écho">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="url(#g-echo)"/><rect x="43" y="44" width="10" height="32" rx="5" fill="#fff"/><rect x="67" y="44" width="10" height="32" rx="5" fill="#fff"/></svg>
+            <span>Écho<i>disponible</i></span>
+          </button>
+          <button type="button" class="membre m-ardoise" data-aller="2" aria-label="Voir Ardoise">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="url(#g-ardoise)"/><rect x="43" y="44" width="10" height="32" rx="5" fill="#fff"/><rect x="67" y="44" width="10" height="32" rx="5" fill="#fff"/></svg>
+            <span>Ardoise<i>bientôt</i></span>
+          </button>
+          <button type="button" class="membre m-relais" data-aller="3" aria-label="Voir Relais">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="url(#g-relais)"/><rect x="43" y="44" width="10" height="32" rx="5" fill="#fff"/><rect x="67" y="44" width="10" height="32" rx="5" fill="#fff"/></svg>
+            <span>Relais<i>bientôt</i></span>
+          </button>
+          <button type="button" class="membre m-idee" data-aller="4" aria-label="Proposer une idée d'agent">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#B08A3E" stroke-width="3" stroke-dasharray="8 9"/><text x="60" y="76" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="50" fill="#B08A3E">?</text></svg>
+            <span>Le suivant<i>à vous de choisir</i></span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1 · Écho -->
+    <article class="diapo" id="echo" data-fond="#E9F1EB" style="--c:#1F4D3A;--anneau:rgba(47,122,85,.55);--ombre-s:rgba(16,48,36,.38)" aria-label="Écho, 2 sur 5">
+      <div class="conteneur">
+        <div class="texte">
+          <p class="badge entre">● Disponible</p>
+          <h2 class="entre">Écho relance vos factures impayées.</h2>
+          <p class="entre e1">Il relance vos clients en retard de paiement, poliment et à votre nom. Rien ne part sans votre accord : un clic, et le rappel est envoyé.</p>
+          <p class="prix entre e1">19 € / mois au lancement <span>· prix normal 29 €</span></p>
+          <div class="actions entre e2">
+            <a class="bouton" href="essai.html">Essai gratuit 14 jours</a>
+            <a class="bouton clair" href="echo.html">Découvrir Écho</a>
+          </div>
+        </div>
+        <div class="visuel scene-echo scene-agent" role="img" aria-label="Écho, une sphère verte entourée d'ondes">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
+            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-echo)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
+          </svg>
+          <div class="verre flotte f2 haut"><p class="petit">Aujourd'hui</p><p class="fort">3 factures surveillées</p></div>
+          <div class="verre flotte bas"><p class="petit">Facture 038 · 1 250 €</p><p class="fort couleur">Payée après 1 relance</p></div>
+          <p class="legende">Exemple illustratif</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 · Ardoise -->
+    <article class="diapo" id="ardoise" data-fond="#E8ECF6" style="--c:#1E3A7A;--anneau:rgba(43,79,158,.5);--ombre-s:rgba(11,26,64,.38)" aria-label="Ardoise, 3 sur 5">
+      <div class="conteneur">
+        <div class="texte">
+          <p class="badge bientot entre">◌ Bientôt</p>
+          <h2 class="entre">Ardoise prépare vos devis.</h2>
+          <p class="entre e1">Vous décrivez la prestation en quelques mots. Ardoise rédige un devis propre, à votre nom et avec vos tarifs. Vous relisez, puis vous l'envoyez.</p>
+          <p class="entre e1 lien-equipe">Devis accepté ? Écho prend le relais pour la facture.</p>
+          <div class="actions entre e2">
+            <button type="button" class="bouton" data-prevenir="Ardoise">Me prévenir à sa sortie</button>
+          </div>
+        </div>
+        <div class="visuel scene-echo scene-agent" role="img" aria-label="Ardoise, une sphère bleue">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
+            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-ardoise)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
+          </svg>
+          <div class="verre flotte f2 haut"><p class="petit">Votre demande</p><p class="fort">« Site vitrine 5 pages, livraison en mars »</p></div>
+          <div class="verre flotte bas"><p class="petit">Devis n° 014 · 3 lignes</p><p class="fort couleur">Prêt à relire</p></div>
+          <p class="legende">Aperçu de l'idée · agent en préparation</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 · Relais -->
+    <article class="diapo" id="relais" data-fond="#F5EBE4" style="--c:#8A3313;--anneau:rgba(169,70,28,.5);--ombre-s:rgba(63,19,7,.38)" aria-label="Relais, 4 sur 5">
+      <div class="conteneur">
+        <div class="texte">
+          <p class="badge bientot entre">◌ Bientôt</p>
+          <h2 class="entre">Relais vous prépare à la facture électronique.</h2>
+          <p class="entre e1">À partir du 1er septembre 2027, toutes les entreprises, micro-entrepreneurs compris, devront émettre leurs factures au format électronique. Relais vous aidera à passer le cap sans changer vos habitudes.</p>
+          <div class="actions entre e2">
+            <button type="button" class="bouton" data-prevenir="Relais">Me prévenir à sa sortie</button>
+          </div>
+        </div>
+        <div class="visuel scene-echo scene-agent" role="img" aria-label="Relais, une sphère orange">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
+            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-relais)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
+          </svg>
+          <div class="verre flotte f2 haut"><p class="petit">Échéance</p><p class="fort">1er septembre 2027</p></div>
+          <div class="verre flotte bas"><p class="petit">Facture 052</p><p class="fort couleur">Format électronique ✓</p></div>
+          <p class="legende">Aperçu de l'idée · agent en préparation</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 · Votre idée -->
+    <article class="diapo" id="idee" data-fond="#F3EDE0" style="--c:#7A5A14;--anneau:rgba(176,138,62,.55)" aria-label="Votre idée, 5 sur 5">
+      <div class="conteneur">
+        <div class="texte">
+          <p class="badge bientot entre">Et ensuite ?</p>
+          <h2 class="entre">Le prochain agent, c'est vous qui le choisissez.</h2>
+          <p class="entre e1">Quelle tâche vous prend le plus de temps chaque semaine ? Dites-le-nous : le prochain agent sera construit à partir de vos réponses.</p>
+          <div class="actions entre e2">
+            <button type="button" class="bouton" data-prevenir="idee">Proposer une tâche</button>
+            <button type="button" class="bouton clair" data-aller="0">Revenir au début</button>
+          </div>
+        </div>
+        <div class="visuel scene-echo scene-agent scene-idee" role="img" aria-label="Un cercle en pointillés, l'agent qui reste à inventer">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
+            <g class="respire-g"><circle cx="200" cy="200" r="110" fill="rgba(255,255,255,.55)" stroke="#B08A3E" stroke-width="3" stroke-dasharray="12 12"/><text x="200" y="232" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="96" fill="#B08A3E">?</text></g>
+          </svg>
+          <div class="verre flotte f2 haut"><p class="petit">Une idée</p><p class="fort">« Répondre aux avis Google »</p></div>
+          <div class="verre flotte bas"><p class="petit">Une autre</p><p class="fort">« Trier mes notes de frais »</p></div>
+          <p class="legende">Exemples d'idées</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="conteneur commandes">
+    <div class="points" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="fleches">
+      <button type="button" class="fleche" data-pas="-1" aria-label="Agent précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="fleche" data-pas="1" aria-label="Agent suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <dialog class="fenetre" aria-labelledby="fenetre-titre">
+    <button type="button" class="fermer" aria-label="Fermer">×</button>
+    <h2 id="fenetre-titre">Être prévenu</h2>
+    <p class="fenetre-texte"></p>
+    <iframe title="Formulaire pour être prévenu" loading="lazy"></iframe>
+    <p class="note">Le formulaire ne s'affiche pas ? <a class="fenetre-lien" href="https://tally.so/r/DqN8gX" target="_blank" rel="noopener">Ouvrez-le ici</a>.</p>
+  </dialog>
 </section>
 
 <section class="section video-sec" id="video">
@@ -72,7 +215,7 @@
 
 <section class="section blanche" id="fonctionnement">
   <div class="conteneur">
-    <h2>Comment ça marche</h2>
+    <h2>Comment marche Écho</h2>
     <p class="intro">Trois étapes. Une seule vous demande quelque chose.</p>
     
 <div class="etapes">
@@ -133,24 +276,6 @@
   </div>
 </section>
 
-<section class="section blanche" id="agents">
-  <div class="conteneur">
-    <h2>Nos agents</h2>
-    <p class="intro">Chacun s'occupe d'une tâche qui vous prend du temps. Le premier est Écho ; d'autres suivront.</p>
-    <div class="agents">
-      <a class="agent" href="echo.html">
-        <span class="logo-vivant"><svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="Écho"><circle cx="28" cy="28" r="28" fill="#1F4D3A"/><rect x="19" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/><rect x="32" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/></svg></span>
-        <h3>Écho</h3>
-        <p>Relance vos factures impayées.</p>
-        <p class="prix">29 € / mois <span style="font-weight:400;color:var(--gris)">· 19 € au lancement</span></p>
-        <span class="lien">Découvrir Écho →</span>
-      </a>
-      <div class="agent bientot"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="#D6D1C4" stroke-width="2" stroke-dasharray="5 6"/></svg><h3>Prochainement</h3><p>Un nouvel agent arrive.</p></div>
-      <div class="agent bientot"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="#D6D1C4" stroke-width="2" stroke-dasharray="5 6"/></svg><h3>Prochainement</h3><p>Un nouvel agent arrive.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="conteneur">
     <div class="appel">
@@ -177,5 +302,5 @@
 </footer>
 <script src="assets/site.js" defer></script>
 </body>
-<!-- Mise en ligne de la vidéo d’Écho, 8 décembre 2026 -->
+<!-- Accueil en slides : l'équipe, Écho, Ardoise, Relais, votre idée (10 décembre 2026) -->
 </html>

@@ -11,7 +11,7 @@
   function preparerRevele() {
     var groupes = {};
     document.querySelectorAll(SELECTION).forEach(function (el) {
-      if (el.closest('.heros')) return;                 // le haut de page a déjà son animation
+      if (el.closest('.heros, .carrousel')) return;               // le haut de page a déjà son animation
       el.classList.add('revele');
       var parent = el.parentElement;                    // léger décalage entre éléments voisins
       var i = groupes[parent && parent.className] = ((groupes[parent && parent.className] || 0) + 1);
@@ -46,6 +46,109 @@
     });
   }
   preparerVideo();
+
+  // Accueil en slides : l'équipe, puis un agent par diapo (chacun sa couleur)
+  var FORM_PREVENIR = 'DqN8gX';
+  function preparerCarrousel() {
+    var c = document.querySelector('.carrousel');
+    if (!c || c.dataset.pret) return;
+    c.dataset.pret = '1';
+    var piste = c.querySelector('.piste');
+    var diapos = [].slice.call(c.querySelectorAll('.diapo'));
+    var onglets = [].slice.call(c.querySelectorAll('.onglet'));
+    var points = [].slice.call(c.querySelectorAll('.points span'));
+    var prec = c.querySelector('.fleche[data-pas="-1"]');
+    var suiv = c.querySelector('.fleche[data-pas="1"]');
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var actuel = -1;
+    if (reduit) c.querySelectorAll('svg').forEach(function (sv) { if (sv.pauseAnimations) sv.pauseAnimations(); });
+
+    function couleur(d) { return getComputedStyle(d).getPropertyValue('--c').trim() || '#1F4D3A'; }
+    function activer(i) {
+      if (i === actuel || !diapos[i]) return;
+      actuel = i;
+      diapos.forEach(function (d, k) { d.classList.toggle('actif', k === i); });
+      onglets.forEach(function (o, k) { o.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      points.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      c.style.setProperty('--fond-actif', diapos[i].dataset.fond || '#F7F5F0');
+      c.style.setProperty('--c-actif', couleur(diapos[i]));
+      if (prec) prec.disabled = i === 0;
+      if (suiv) suiv.disabled = i === diapos.length - 1;
+      var o = onglets[i];
+      if (o && o.parentElement.scrollWidth > o.parentElement.clientWidth) {
+        o.parentElement.scrollTo({ left: o.offsetLeft - 16, behavior: reduit ? 'auto' : 'smooth' });
+      }
+    }
+    function aller(i, doux) {
+      i = Math.max(0, Math.min(diapos.length - 1, i));
+      piste.scrollTo({ left: diapos[i].offsetLeft - piste.offsetLeft, behavior: (doux && !reduit) ? 'smooth' : 'auto' });
+      activer(i);
+    }
+    c._aller = aller;
+    c._index = function (id) { for (var k = 0; k < diapos.length; k++) if (diapos[k].id === id) return k; return -1; };
+
+    var attente = null;
+    piste.addEventListener('scroll', function () {
+      if (attente) return;
+      attente = requestAnimationFrame(function () {
+        attente = null;
+        activer(Math.round(piste.scrollLeft / Math.max(1, piste.clientWidth)));
+      });
+    }, { passive: true });
+
+    c.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-aller]');
+      if (a) { aller(parseInt(a.dataset.aller, 10), true); return; }
+      var f = e.target.closest('[data-pas]');
+      if (f) { aller(actuel + parseInt(f.dataset.pas, 10), true); return; }
+      var p = e.target.closest('[data-prevenir]');
+      if (p) ouvrirFenetre(p.dataset.prevenir);
+    });
+    piste.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); aller(actuel + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); aller(actuel - 1, true); }
+    });
+    // Un élément focalisé au clavier dans une autre diapo : on y va
+    piste.addEventListener('focusin', function (e) {
+      var d = e.target.closest('.diapo');
+      var k = diapos.indexOf(d);
+      if (k !== -1 && k !== actuel) aller(k, true);
+    });
+    window.addEventListener('resize', function () { if (actuel >= 0) aller(actuel, false); });
+
+    // Lien direct vers un agent : index.html#ardoise
+    var depart = location.hash ? c._index(location.hash.slice(1)) : -1;
+    if (depart > 0) { aller(depart, false); c.scrollIntoView(); } else activer(0);
+
+    // Fenêtre « me prévenir »
+    var fen = c.querySelector('.fenetre');
+    function ouvrirFenetre(agent) {
+      if (!fen) return;
+      var idee = agent === 'idee';
+      var d = idee ? diapos[diapos.length - 1] : diapos.filter(function (x) { return x.id === agent.toLowerCase(); })[0];
+      fen.style.setProperty('--c-fenetre', d ? couleur(d) : '#1F4D3A');
+      fen.querySelector('h2').textContent = idee ? 'Proposer une tâche' : 'Être prévenu pour ' + agent;
+      fen.querySelector('.fenetre-texte').textContent = idee
+        ? "Laissez votre e-mail et décrivez la tâche que vous aimeriez confier à un agent."
+        : "Un seul e-mail, le jour où " + agent + " est prêt. Rien d'autre.";
+      var params = 'agent=' + encodeURIComponent(agent);
+      fen.querySelector('iframe').src = 'https://tally.so/embed/' + FORM_PREVENIR + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&' + params;
+      fen.querySelector('.fenetre-lien').href = 'https://tally.so/r/' + FORM_PREVENIR + '?' + params;
+      if (fen.showModal) fen.showModal(); else location.href = 'https://tally.so/r/' + FORM_PREVENIR + '?' + params;
+    }
+    if (fen) {
+      fen.querySelector('.fermer').addEventListener('click', function () { fen.close(); });
+      fen.addEventListener('click', function (e) { if (e.target === fen) fen.close(); });   // clic à côté
+      fen.addEventListener('close', function () { fen.querySelector('iframe').removeAttribute('src'); });
+    }
+  }
+  preparerCarrousel();
+  window.addEventListener('hashchange', function () {
+    var c = document.querySelector('.carrousel');
+    if (!c || !c._index) return;
+    var k = c._index(location.hash.slice(1));
+    if (k !== -1) { c._aller(k, true); c.scrollIntoView({ behavior: 'smooth' }); }
+  });
 
   // Animation d'arrivée : une seule fois par visite
   try {
@@ -113,6 +216,7 @@
     marquerActif();
     preparerRevele();
     preparerVideo();
+    preparerCarrousel();
     fermerMenu();
     var cible = hash && document.getElementById(hash.slice(1));
     if (cible) cible.scrollIntoView(); else window.scrollTo(0, 0);
