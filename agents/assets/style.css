@@ -528,3 +528,55 @@ a.agent:hover { transform: translateY(-6px); }
 .diapo .texte { flex-basis: 500px; }
 .diapo > .conteneur { min-height: 520px; padding-top: 48px; padding-bottom: 48px; }
 @media (max-width: 860px) { .diapo > .conteneur { padding: 32px 24px 24px; } }
+
+/* Une page par agent : barre d'onglets collante + volet propre à chaque agent */
+.barre-agents { position: sticky; top: 68px; z-index: 15; background: rgba(244, 242, 236, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 10px 0 8px; }
+@media (max-width: 860px) { .barre-agents { top: 84px; } }
+.carrousel { padding-top: 0; }
+.volet.apparait { animation: apparait .5s var(--doux-courbe); }
+@keyframes apparait { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.pt-agent { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+button.agent { font: inherit; text-align: left; cursor: pointer; border-color: var(--c); }
+button.agent h3 { color: var(--c); }
+button.agent .lien { color: var(--c); }
+button.agent:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+.agent.bientot { color: var(--doux); }
+.agent.bientot h3 { color: var(--c); }
+.pastille-agent { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, rgba(255,255,255,.75), var(--c) 55%, #000 140%); position: relative; }
+.pastille-agent::before, .pastille-agent::after { content: ""; position: absolute; top: 14px; width: 4px; height: 13px; border-radius: 2px; background: #fff; }
+.pastille-agent::before { left: 15px; } .pastille-agent::after { right: 15px; }
+.pastille-agent.idee { background: transparent; border: 2px dashed var(--c); }
+.pastille-agent.idee::before, .pastille-agent.idee::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .volet.apparait { animation: none; } }
+/* Chaque volet prend la couleur de son agent */
+.volet[data-agent="ardoise"] { --v: #1E3A7A; --v-fonce: #112656; --v-clair: #2A4FA8; }
+.volet[data-agent="radar"] { --v: #8A3313; --v-fonce: #5C200C; --v-clair: #A3441C; }
+.volet[data-agent="idee"] { --v: #7A5A14; --v-fonce: #33270E; --v-clair: #7A5E22; }
+.volet[data-agent="ardoise"] h2, .volet[data-agent="radar"] h2, .volet[data-agent="idee"] h2,
+.volet[data-agent="ardoise"] h3, .volet[data-agent="radar"] h3, .volet[data-agent="idee"] h3,
+.volet[data-agent="radar"] .jalon .quand { color: var(--v); }
+.volet[data-agent="ardoise"] .appel, .volet[data-agent="radar"] .appel, .volet[data-agent="idee"] .appel { background: radial-gradient(circle at 85% 20%, var(--v-clair) 0%, var(--v-fonce) 70%); }
+.volet[data-agent="ardoise"] .appel h2, .volet[data-agent="radar"] .appel h2, .volet[data-agent="idee"] .appel h2 { color: #fff; }
+.volet[data-agent="ardoise"] .appel p, .volet[data-agent="radar"] .appel p, .volet[data-agent="idee"] .appel p { color: rgba(255, 255, 255, .78); }
+.volet .appel .bouton { color: var(--v, var(--vert)); font-family: inherit; }
+.volet[data-agent="equipe"] .agents .agent h3 { color: var(--c); }
+/* Toutes les cartes ont la même hauteur (pas de vide sous les plus courtes) */
+.diapo { display: flex; flex-direction: column; }
+.diapo > .conteneur { flex: 1; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { .diapo > .conteneur { width: auto; } }
+
+/* Plein écran : chaque agent occupe toute la largeur et toute la hauteur visible */
+.carrousel { padding: 0; position: relative; }
+.diapo > .conteneur, .diapo > .conteneur:not(#x) { max-width: none; width: 100%; margin: 0; border-radius: 0; box-shadow: none;
+  min-height: calc(100svh - 142px); padding: 56px max(24px, calc((100vw - 1160px) / 2 + 24px)) 96px; }
+.commandes { position: absolute; left: 0; right: 0; bottom: 24px; margin: 0 auto; z-index: 3; pointer-events: none; }
+.commandes > * { pointer-events: auto; }
+.points span { background: rgba(255, 255, 255, .35); }
+.points span.on { background: #fff; }
+.fleche { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .45); color: #fff; backdrop-filter: blur(6px); }
+.fleche:hover { background: #fff; color: #14181A; }
+.fleche:disabled { background: transparent; color: rgba(255, 255, 255, .5); border-color: rgba(255, 255, 255, .25); }
+.barre-agents { padding: 9px 0 9px; }
+@media (max-width: 860px) {
+  .diapo > .conteneur, .diapo > .conteneur:not(#x) { min-height: calc(100svh - 142px); padding: 28px 24px 90px; margin: 0; border-radius: 0; }
+}

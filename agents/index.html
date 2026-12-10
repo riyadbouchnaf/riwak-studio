@@ -31,13 +31,8 @@
 </header>
 <main id="contenu">
 
-<section class="carrousel" aria-label="L'équipe Riwak Agents" style="--fond-actif:#F4F2EC">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#C9EBD6"/><stop offset="48%" stop-color="#2F7A55"/><stop offset="100%" stop-color="#103024"/></radialGradient>
-    <radialGradient id="g-ardoise" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#CFDCF6"/><stop offset="48%" stop-color="#2B4F9E"/><stop offset="100%" stop-color="#0B1A40"/></radialGradient>
-    <radialGradient id="g-relais" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#F5D3BD"/><stop offset="48%" stop-color="#A9461C"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
-  </defs></svg>
-
+<div class="zone">
+<div class="barre-agents">
   <div class="conteneur onglets-cadre">
     <div class="onglets" role="group" aria-label="Choisir un agent">
       <button type="button" class="onglet" data-aller="0" style="--c:#B08A3E"><span class="pt"></span>L'équipe</button>
@@ -47,6 +42,14 @@
       <button type="button" class="onglet" data-aller="4" style="--c:#7A5A14"><span class="pt"></span>Votre idée</button>
     </div>
   </div>
+</div>
+<section class="carrousel" aria-label="L'équipe Riwak Agents" style="--fond-actif:#F4F2EC">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#C9EBD6"/><stop offset="48%" stop-color="#2F7A55"/><stop offset="100%" stop-color="#103024"/></radialGradient>
+    <radialGradient id="g-ardoise" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#CFDCF6"/><stop offset="48%" stop-color="#2B4F9E"/><stop offset="100%" stop-color="#0B1A40"/></radialGradient>
+    <radialGradient id="g-relais" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#F5D3BD"/><stop offset="48%" stop-color="#A9461C"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
+  </defs></svg>
+
 
   <div class="piste" tabindex="0" aria-live="polite">
 
@@ -203,6 +206,61 @@
   </dialog>
 </section>
 
+<div class="volets">
+<div class="volet" data-agent="equipe">
+<section class="section blanche">
+  <div class="conteneur">
+    <h2>Comment ça marche</h2>
+    <p class="intro">Une équipe d'agents, et vous ne prenez que ceux qu'il vous faut.</p>
+    <div class="etapes">
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div class="champ"><span class="pt-agent" style="background:#1F4D3A"></span>Écho · relances</div><div class="champ"><span class="pt-agent" style="background:#1E3A7A"></span>Ardoise · devis</div><div class="champ" style="border:0"><span class="pt-agent" style="background:#8A3313"></span>Radar · clients</div></div></div>
+    <p class="numero">1</p>
+    <h3>Choisissez un agent</h3>
+    <p>Chacun s'occupe d'une seule tâche : relancer, chiffrer, trouver des clients.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Essai gratuit</div><div style="margin-top:4px;font-weight:600">14 jours restants</div><div class="action">Commencer</div></div></div>
+    <p class="numero">2</p>
+    <h3>Essayez-le gratuitement</h3>
+    <p>14 jours d'essai pour Écho, sans carte bancaire. Rien à installer.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Votre abonnement</div><div style="margin-top:4px;font-weight:600">Sans engagement</div><div class="action" style="background:#fff;color:var(--vert);box-shadow:inset 0 0 0 1.5px var(--vert)">Arrêter quand je veux</div></div></div>
+    <p class="numero">3</p>
+    <h3>Gardez-le s'il vous fait gagner du temps</h3>
+    <p>Sans engagement : vous arrêtez quand vous voulez, en un clic.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <h2>L'équipe</h2>
+    <p class="intro">Un agent est disponible aujourd'hui. Les suivants arrivent, et vous pouvez choisir lequel.</p>
+    <div class="agents">
+      <button type="button" class="agent" data-aller="1" style="--c:#1F4D3A"><span class="pastille-agent"></span><h3>Écho</h3><p>Relance vos factures impayées.</p><p class="prix">19 € / mois au lancement</p><span class="lien">Découvrir Écho →</span></button>
+      <button type="button" class="agent bientot" data-aller="2" style="--c:#1E3A7A"><span class="pastille-agent"></span><h3>Ardoise</h3><p>Prépare vos devis.</p><p class="prix">Bientôt</p><span class="lien">Voir Ardoise →</span></button>
+      <button type="button" class="agent bientot" data-aller="3" style="--c:#8A3313"><span class="pastille-agent"></span><h3>Radar</h3><p>Vous trouve de nouveaux clients.</p><p class="prix">Bientôt</p><span class="lien">Voir Radar →</span></button>
+      <button type="button" class="agent bientot" data-aller="4" style="--c:#7A5A14"><span class="pastille-agent idee"></span><h3>Le suivant</h3><p>C'est vous qui le choisissez.</p><p class="prix">Votre idée</p><span class="lien">Proposer une tâche →</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="appel">
+      <div>
+        <h2>Soyez parmi les premiers.</h2>
+        <p>Les 10 premiers abonnés d'Écho gardent le prix de lancement de 19 € par mois, à vie.</p>
+      </div>
+      <a class="bouton" href="essai.html">Essayer Écho gratuitement 14 jours</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="volet" data-agent="echo" hidden>
 <section class="section video-sec" id="video">
   <div class="conteneur">
     <h2>Écho en 40 secondes</h2>
@@ -288,6 +346,146 @@
     </div>
   </div>
 </section>
+</div>
+<div class="volet" data-agent="ardoise" hidden>
+<section class="section blanche">
+  <div class="conteneur">
+    <h2>Comment fonctionnera Ardoise</h2>
+    <p class="intro">Trois étapes. Vous gardez le dernier mot.</p>
+    <div class="etapes">
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Votre demande à Ardoise</div><div style="margin-top:6px">« Site vitrine 5 pages, livraison en mars »</div></div></div>
+    <p class="numero">1</p>
+    <h3>Vous décrivez la prestation</h3>
+    <p>Quelques mots suffisent, comme vous l'écririez sur un post-it.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="doc"><div class="titre-doc" style="color:#1E3A7A">DEVIS n° 014</div><div class="l">Conception · 3 pages</div><div class="l">Rédaction · 2 pages</div><div class="l"><b>Total : [vos tarifs]</b></div></div></div>
+    <p class="numero">2</p>
+    <h3>Ardoise rédige le devis</h3>
+    <p>Lignes détaillées, prix, TVA et mentions obligatoires, à votre nom et avec vos tarifs.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Message d'Ardoise</div><div style="margin-top:4px">Devis 014 prêt. L'envoyer au client ?</div><div class="action" style="background:#1E3A7A">Envoyer le devis</div></div></div>
+    <p class="numero">3</p>
+    <h3>Vous relisez et vous l'envoyez</h3>
+    <p>Un clic pour l'envoyer à votre client. Devis accepté ? Écho prend le relais pour la facture.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur deux">
+    <div><h2>Vous gardez<br>toujours la main</h2></div>
+    <ul class="liste">
+      <li><b>Rien ne part sans votre accord.</b> Chaque devis vous est montré avant l'envoi.</li>
+      <li><b>Vos tarifs, pas des prix inventés.</b> Ardoise utilise uniquement les prix que vous lui donnez.</li>
+      <li><b>Tout reste modifiable.</b> Vous changez une ligne, un prix ou une date avant d'envoyer.</li>
+      <li><b>Vos données servent uniquement à préparer vos devis.</b> <a href="mentions-legales.html#confidentialite">Ce que nous en faisons</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="appel">
+      <div>
+        <h2>Ardoise arrive bientôt.</h2>
+        <p>Laissez votre e-mail : vous serez prévenu le jour de sa sortie, et rien d'autre.</p>
+      </div>
+      <button type="button" class="bouton" data-prevenir="Ardoise">Me prévenir à sa sortie</button>
+    </div>
+  </div>
+</section>
+</div>
+<div class="volet" data-agent="radar" hidden>
+<section class="section blanche">
+  <div class="conteneur fiche">
+    <div class="texte">
+      <h2>Une semaine avec Radar</h2>
+      <p class="intro">L'exemple de Sarah, graphiste indépendante à Lyon. Elle est douée, mais elle n'a pas le temps de chercher des clients.</p>
+    </div>
+    <div class="cote">
+      <div class="calendrier" style="margin-top:0">
+        <div class="jalon"><span class="quand">Lundi soir</span><p><b>Elle dit à Radar qui elle cherche.</b> « Des restaurants et des commerces autour de Lyon. »</p></div>
+        <div class="jalon"><span class="quand">La nuit</span><p><b>Radar cherche et écrit.</b> Il garde les entreprises en activité, regarde leur site et prépare un e-mail personnalisé pour chacune.</p></div>
+        <div class="jalon"><span class="quand">Mardi matin</span><p><b>Sarah relit et valide.</b> Dix minutes avec son café, au lieu de deux heures.</p></div>
+        <div class="jalon"><span class="quand">Dans la journée</span><p><b>Les e-mails partent un par un,</b> espacés, pour ne pas finir en spam.</p></div>
+        <div class="jalon"><span class="quand">Ensuite</span><p>Radar relance une fois, puis s'arrête dès qu'une entreprise répond ou écrit « stop ».</p></div>
+      </div>
+      <p class="legende" style="margin-top:12px">Exemple illustratif · agent en préparation</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur deux">
+    <div><h2>Une prospection<br>propre</h2></div>
+    <ul class="liste">
+      <li><b>Uniquement des entreprises.</b> Radar n'écrit jamais à des particuliers.</li>
+      <li><b>Des e-mails espacés, un par un.</b> Jamais d'envoi en masse.</li>
+      <li><b>Un « stop » respecté tout de suite.</b> Chaque e-mail permet de ne plus être contacté.</li>
+      <li><b>Rien ne part sans votre validation.</b> Vous lisez chaque e-mail avant qu'il parte.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="appel">
+      <div>
+        <h2>Radar arrive bientôt.</h2>
+        <p>Laissez votre e-mail : vous serez prévenu le jour de sa sortie, et rien d'autre.</p>
+      </div>
+      <button type="button" class="bouton" data-prevenir="Radar">Me prévenir à sa sortie</button>
+    </div>
+  </div>
+</section>
+</div>
+<div class="volet" data-agent="idee" hidden>
+<section class="section blanche">
+  <div class="conteneur">
+    <h2>Comment le prochain agent est choisi</h2>
+    <p class="intro">Pas de devinette : on construit ce que vous demandez.</p>
+    <div class="etapes">
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Votre idée</div><div style="margin-top:6px">« Répondre aux avis Google »</div></div></div>
+    <p class="numero">1</p>
+    <h3>Vous proposez une tâche</h3>
+    <p>Celle qui vous prend le plus de temps chaque semaine, en une phrase.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div class="champ">Avis Google <b style="margin-left:auto">12</b></div><div class="champ">Notes de frais <b style="margin-left:auto">9</b></div><div class="champ" style="border:0">Planning <b style="margin-left:auto">5</b></div></div></div>
+    <p class="numero">2</p>
+    <h3>On regroupe les idées</h3>
+    <p>Les propositions qui reviennent le plus souvent passent en tête.</p>
+  </div>
+  <div class="etape">
+    <div class="scene" aria-hidden="true"><div class="mini"><div style="color:#8A9184;font-size:13px">Nouvel agent</div><div style="margin-top:4px;font-weight:600">Bientôt disponible</div><div class="action" style="background:#7A5A14">Me prévenir</div></div></div>
+    <p class="numero">3</p>
+    <h3>La plus demandée devient un agent</h3>
+    <p>Et vous êtes prévenu en premier le jour de sa sortie.</p>
+  </div>
+    </div>
+  </div>
+</section>
+<p class="conteneur legende" style="margin-top:-60px;margin-bottom:60px">Chiffres d'exemple</p>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="appel">
+      <div>
+        <h2>Quelle tâche vous coûte le plus de temps ?</h2>
+        <p>Dites-le-nous en une phrase. Le prochain agent sera construit à partir de vos réponses.</p>
+      </div>
+      <button type="button" class="bouton" data-prevenir="idee">Proposer une tâche</button>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</div>
 
 </main>
 <footer class="pied">

@@ -55,7 +55,9 @@
     c.dataset.pret = '1';
     var piste = c.querySelector('.piste');
     var diapos = [].slice.call(c.querySelectorAll('.diapo'));
-    var onglets = [].slice.call(c.querySelectorAll('.onglet'));
+    var zone = c.closest('.zone') || c;
+    var onglets = [].slice.call(zone.querySelectorAll('.onglet'));
+    var volets = [].slice.call(zone.querySelectorAll('.volet'));
     var points = [].slice.call(c.querySelectorAll('.points span'));
     var prec = c.querySelector('.fleche[data-pas="-1"]');
     var suiv = c.querySelector('.fleche[data-pas="1"]');
@@ -72,6 +74,7 @@
       points.forEach(function (p, k) { p.classList.toggle('on', k === i); });
       c.style.setProperty('--fond-actif', diapos[i].dataset.fond || '#F7F5F0');
       c.style.setProperty('--c-actif', couleur(diapos[i]));
+      volets.forEach(function (v) { var on = v.dataset.agent === diapos[i].id; v.hidden = !on; if (on) { v.classList.remove('apparait'); void v.offsetWidth; v.classList.add('apparait'); } });
       if (prec) prec.disabled = i === 0;
       if (suiv) suiv.disabled = i === diapos.length - 1;
       var o = onglets[i];
@@ -96,9 +99,15 @@
       });
     }, { passive: true });
 
-    c.addEventListener('click', function (e) {
+    zone.addEventListener('click', function (e) {
       var a = e.target.closest('[data-aller]');
-      if (a) { aller(parseInt(a.dataset.aller, 10), true); return; }
+      if (a) {
+        aller(parseInt(a.dataset.aller, 10), true);
+        // Changement d'agent depuis le bas de la page : on remonte en haut de sa carte
+        var haut = zone.getBoundingClientRect().top + window.scrollY - 70;
+        if (window.scrollY > haut + 40) window.scrollTo({ top: haut, behavior: reduit ? 'auto' : 'smooth' });
+        return;
+      }
       var f = e.target.closest('[data-pas]');
       if (f) { aller(actuel + parseInt(f.dataset.pas, 10), true); return; }
       var p = e.target.closest('[data-prevenir]');
