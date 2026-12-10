@@ -21,6 +21,21 @@
   }
   preparerRevele();
 
+  // Compte Riwak Agents : si le visiteur a déjà un compte sur l'appli, les boutons
+  // « Essai gratuit » deviennent « Mon espace » (petit cookie posé par app.riwakstudio.fr).
+  var APPLI = 'https://app.riwakstudio.fr/app';
+  function aUnCompte() { return /(?:^|;\s*)riwak_connecte=1(?:;|$)/.test(document.cookie); }
+  function preparerCompte() {
+    if (!aUnCompte()) return;
+    document.querySelectorAll('a[href$="essai.html"]').forEach(function (a) {
+      a.href = APPLI;
+      a.textContent = 'Mon espace';
+      a.removeAttribute('data-prevenir');
+    });
+    if (/\/essai\.html$/.test(location.pathname)) location.replace(APPLI);
+  }
+  preparerCompte();
+
   // Vidéo de présentation : lecture muette quand elle est visible, bouton pour le son
   var obsVideo = null;
   function preparerVideo() {
@@ -226,6 +241,7 @@
     preparerRevele();
     preparerVideo();
     preparerCarrousel();
+    preparerCompte();
     fermerMenu();
     var cible = hash && document.getElementById(hash.slice(1));
     if (cible) cible.scrollIntoView(); else window.scrollTo(0, 0);
