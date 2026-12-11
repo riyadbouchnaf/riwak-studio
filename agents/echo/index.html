@@ -31,14 +31,18 @@
   .icone.erreur { background:#F6E9E4; color:#8A3B22; }
   .pied { margin-top:28px; padding-top:18px; border-top:1px solid var(--ligne); font-size:14px; }
   .pied a { color:var(--vert); }
+  #confirmer { margin-top:24px; padding:14px 20px; border:0; border-radius:8px; background:var(--vert); color:white; font:600 16px Figtree,Arial,sans-serif; cursor:pointer; }
+  #confirmer:disabled { opacity:.6; cursor:wait; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-  <main class="carte attente" id="carte">
+  <main class="carte" id="carte">
     <div class="marque"><span class="logo"><i></i><i></i></span>Écho · Riwak Agents</div>
     <div class="icone" id="icone" hidden></div>
-    <h1 id="titre">Un instant</h1>
-    <p id="texte">Écho traite votre demande.</p>
+    <h1 id="titre">Confirmer votre action</h1>
+    <p id="texte">Aucune action ne sera effectuée sans votre confirmation.</p>
+    <button id="confirmer" type="button" hidden>Confirmer</button>
     <p class="pied">Une question ? <a href="mailto:contact@riwakstudio.fr">contact@riwakstudio.fr</a></p>
   </main>
 <script>
@@ -58,18 +62,33 @@
       icone.textContent = ok ? '✓' : '!';
       if (!ok) icone.classList.add('erreur');
     }
-    var q = window.location.search;
-    if (!q || q.indexOf('id=') === -1) { afficher('Lien incomplet', 'Ce lien ne contient pas toutes les informations nécessaires.', false); return; }
-    // credentials: 'omit' : aucune connexion Google n'est envoyée, donc pas de bug des comptes multiples
-    fetch(URL_ECHO + q + '&format=json', { credentials: 'omit', redirect: 'follow' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var ok = /envoyée|noté|arrêté/i.test(d.titre);
-        afficher(d.titre, d.texte, ok);
-      })
-      .catch(function () {
-        afficher('Petit souci', 'Écho n\'a pas pu traiter la demande. Réessayez dans un instant, ou écrivez-nous à contact@riwakstudio.fr.', false);
-      });
+    var q = new URLSearchParams(window.location.search);
+    var bouton = document.getElementById('confirmer');
+    var actions = { envoyer: ['Envoyer la relance ?', 'Confirmer l’envoi'], payee: ['Marquer la facture comme payée ?', 'Confirmer le paiement'], stop: ['Arrêter le suivi ?', 'Confirmer l’arrêt'] };
+    var action = q.get('a');
+    if (!q.get('id') || !q.get('j') || !Object.prototype.hasOwnProperty.call(actions, action)) {
+      afficher('Lien incomplet', 'Ce lien ne contient pas toutes les informations nécessaires.', false); return;
+    }
+    titre.textContent = actions[action][0];
+    bouton.textContent = actions[action][1];
+    bouton.hidden = false;
+    bouton.addEventListener('click', function () {
+      if (bouton.disabled) return;
+      bouton.disabled = true;
+      titre.textContent = 'Un instant';
+      texte.textContent = 'Écho traite votre demande.';
+      var corps = new URLSearchParams({id:q.get('id'), a:action, j:q.get('j'), format:'json', confirmation:'oui'});
+      fetch(URL_ECHO, {method:'POST', body:corps, credentials:'omit', redirect:'follow'})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          bouton.hidden = true;
+          afficher(d.titre, d.texte, /envoyée|noté|arrêté/i.test(d.titre));
+        })
+        .catch(function(){
+          bouton.hidden = true;
+          afficher('Résultat incertain', 'Vérifiez votre boîte e-mail avant de réessayer. Vous pouvez aussi contacter contact@riwakstudio.fr.', false);
+        });
+    });
   })();
 </script>
 </body>
