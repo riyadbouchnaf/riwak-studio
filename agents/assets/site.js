@@ -21,20 +21,27 @@
   }
   preparerRevele();
 
-  // Compte Riwak Agents : si le visiteur a déjà un compte sur l'appli, les boutons
-  // « Essai gratuit » deviennent « Mon espace » (petit cookie posé par app.riwakstudio.fr).
-  var APPLI = 'https://app.riwakstudio.fr/app';
-  function aUnCompte() { return /(?:^|;\s*)riwak_connecte=1(?:;|$)/.test(document.cookie); }
+  // L'application vérifie la session et affiche la connexion si nécessaire.
+  var APPLI = 'https://app.riwakstudio.fr/';
+  var liensEssai = new WeakMap();
   function preparerCompte() {
-    if (!aUnCompte()) return;
-    document.querySelectorAll('a[href$="essai.html"]').forEach(function (a) {
-      a.href = APPLI;
-      a.textContent = 'Mon espace';
-      a.removeAttribute('data-prevenir');
+    var aUnCompte = /(?:^|;\s*)riwak_connecte=1(?:;|$)/.test(document.cookie);
+    document.querySelectorAll('[data-espace]').forEach(function (a) {
+      a.textContent = aUnCompte ? 'Mon espace' : 'Connexion';
     });
-    if (/\/essai\.html$/.test(location.pathname)) location.replace(APPLI);
+    document.querySelectorAll('a[href="essai.html"], a[data-essai]').forEach(function (a) {
+      if (!liensEssai.has(a)) {
+        liensEssai.set(a, a.textContent);
+        a.setAttribute('data-essai', '');
+      }
+      a.href = aUnCompte ? APPLI : 'essai.html';
+      a.textContent = aUnCompte ? 'Mon espace' : liensEssai.get(a);
+    });
+    if (aUnCompte && /\/essai\.html$/.test(location.pathname)) location.replace(APPLI);
   }
   preparerCompte();
+  window.addEventListener('pageshow', preparerCompte);
+  window.addEventListener('focus', preparerCompte);
 
   // Vidéo de présentation : lecture muette quand elle est visible, bouton pour le son
   var obsVideo = null;
