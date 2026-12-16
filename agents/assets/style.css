@@ -586,18 +586,18 @@ button.agent:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
 /* ===== Accueil plein écran, direction « Néon » (16 décembre 2026) : un agent par écran, très peu de texte ===== */
 @font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 :root { --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; --nuit: #04070A; }
-body:has(.plein) { background: var(--nuit); }
-body:has(.plein) .entete { background: rgba(4, 7, 10, .82); }
-body:has(.plein) .entete.defile { box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
-body:has(.plein) .marque { color: #E8F2EC; font-family: var(--mono); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
-body:has(.plein) .menu a { color: #7FA894; font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
-body:has(.plein) .menu a:hover, body:has(.plein) .menu a[aria-current] { color: #E8F2EC; }
-body:has(.plein) .menu .bouton { background: transparent; color: #2BFF9A; box-shadow: inset 0 0 0 1px #2BFF9A; border-radius: 6px; }
-body:has(.plein) .menu .bouton:hover { background: #2BFF9A; color: #04120B; }
-body:has(.plein) .burger span { background: #E8F2EC; }
-body:has(.plein) .pied { border-top-color: rgba(255, 255, 255, .08); }
-body:has(.plein) .pied, body:has(.plein) .pied a { color: #5E7A6C; }
-@media (max-width: 860px) { body:has(.plein) .menu { background: var(--nuit); } }
+body { background: var(--nuit); }
+html .entete { background: rgba(4, 7, 10, .82); }
+html .entete.defile { box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
+html .marque { color: #E8F2EC; font-family: var(--mono); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
+html .menu a { color: #7FA894; font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+html .menu a:hover, html .menu a[aria-current] { color: #E8F2EC; }
+html .menu .bouton { background: transparent; color: #2BFF9A; box-shadow: inset 0 0 0 1px #2BFF9A; border-radius: 6px; }
+html .menu .bouton:hover { background: #2BFF9A; color: #04120B; }
+html .burger span { background: #E8F2EC; }
+html .pied { border-top-color: rgba(255, 255, 255, .08); }
+html .pied, html .pied a { color: #5E7A6C; }
+@media (max-width: 860px) { html .menu { background: var(--nuit); } }
 
 .carrousel.plein { padding: 0; height: calc(100svh - 84px); min-height: 560px; display: flex; flex-direction: column; scroll-margin-top: 0; background: var(--nuit); color: #E8F2EC; }
 .plein::before { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -670,3 +670,53 @@ body:has(.plein) .pied, body:has(.plein) .pied a { color: #5E7A6C; }
   .plein .onglets { background: rgba(4, 7, 10, .85); border-radius: 8px; padding: 2px; }
 }
 @media (max-height: 640px) and (min-width: 641px) { .plein .visuel { width: 30vh; height: 30vh; } }
+
+/* ===== Thème Néon pour tout le site (16 décembre 2026) ===== */
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/space-grotesk-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+:root {
+  --fond: #04070A; --blanc: #0A1014; --texte: #E8F2EC; --doux: #A9C4B6; --gris: #7FA894; --gris-clair: #5E7A6C;
+  --ligne: rgba(255, 255, 255, .09); --vert-clair: rgba(43, 255, 154, .1); --neon: #2BFF9A; --or: #2BFF9A; --succes: #2BFF9A;
+  --ombre: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 50px rgba(0, 0, 0, .4); --titre: 'Space Grotesk', 'Figtree', sans-serif;
+}
+body { background: var(--nuit); color: var(--texte); }
+h1, h2, h3, .plein .nom, .plein .comment h2 { font-family: var(--titre); font-weight: 600; letter-spacing: -.03em; color: #F2FAF5; }
+.plein .nom { text-transform: uppercase; }
+h1 em, h2 em { font-style: normal; color: var(--neon); }
+a { color: var(--neon); }
+a:hover { color: #8DFFC9; }
+.marque, html .marque { font-family: var(--mono); }
+.bouton { background: var(--neon); color: #04120B; border-radius: 6px; box-shadow: 0 0 30px rgba(43, 255, 154, .3); }
+.bouton:hover { background: #6BFFB8; color: #04120B; }
+.bouton.clair { background: transparent; color: var(--neon); box-shadow: inset 0 0 0 1px var(--neon); }
+.bouton.clair:hover { background: rgba(43, 255, 154, .1); color: var(--neon); }
+.section.blanche { background: #070C10; }
+.sur-titre, .badge, .etiquette, .page-titre .intro + .note { font-family: var(--mono); letter-spacing: .14em; }
+.intro, .page-titre p { color: var(--doux); }
+.etape .scene { background: #070C10; box-shadow: inset 0 0 0 1px var(--ligne); }
+.etape .numero { font-family: var(--mono); font-size: 22px; color: var(--neon); }
+.jalon { background: #0A1014; box-shadow: inset 0 0 0 1px var(--ligne); }
+.jalon .quand { color: var(--neon); font-family: var(--mono); font-size: 15px; }
+.offre { background: #0A1014; }
+.offre.vedette { box-shadow: 0 0 0 1px var(--neon), 0 0 50px rgba(43, 255, 154, .15); }
+.offre .etiquette { background: var(--neon); color: #04120B; }
+.offre .montant { font-family: var(--titre); color: var(--neon); }
+.offre.bientot { border-color: rgba(255, 255, 255, .15); }
+.faq summary::after { font-family: var(--mono); color: var(--neon); }
+.appel { background: linear-gradient(135deg, #062A1A, #04130C); box-shadow: inset 0 0 0 1px rgba(43, 255, 154, .25), 0 0 60px rgba(43, 255, 154, .08); }
+.appel .bouton { background: var(--neon); color: #04120B; }
+.appel .bouton:hover { background: #6BFFB8; color: #04120B; }
+.fenetre { background: #0A1014; color: var(--texte); box-shadow: 0 0 0 1px var(--ligne), 0 30px 80px rgba(0, 0, 0, .6); }
+.fenetre h2, .plein .fenetre h2 { color: var(--neon); }
+.fenetre .fermer { color: var(--texte); }
+input, textarea, select { background: #070C10; color: var(--texte); border-color: rgba(255, 255, 255, .18); }
+.pied { border-top: 1px solid var(--ligne); }
+.pied .conteneur, .pied a { color: var(--gris-clair); }
+/* Les aperçus d'e-mails et de factures restent « papier », comme de vrais documents */
+.formulaire, .courrier, .mini, .doc, .heros .visuel .verre, .scene .mini {
+  --texte: #22281F; --doux: #3E4639; --gris: #5B6455; --gris-clair: #7A8274; --blanc: #FFFFFF; --vert: #1F4D3A; --ligne: #E2DED4;
+  color: #22281F; background: #fff;
+}
+.formulaire { box-shadow: 0 0 0 1px rgba(43, 255, 154, .25), 0 0 50px rgba(43, 255, 154, .1); }
+.fenetre iframe { background: #fff; border-radius: 12px; padding: 6px 10px; }
+.plein .nom { color: transparent; }
