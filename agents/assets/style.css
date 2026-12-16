@@ -582,3 +582,91 @@ button.agent:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
 }
 /* La barre des agents ne suit plus quand on descend */
 .barre-agents { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fond); }
+
+/* ===== Accueil plein écran, direction « Néon » (16 décembre 2026) : un agent par écran, très peu de texte ===== */
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+:root { --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; --nuit: #04070A; }
+body:has(.plein) { background: var(--nuit); }
+body:has(.plein) .entete { background: rgba(4, 7, 10, .82); }
+body:has(.plein) .entete.defile { box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
+body:has(.plein) .marque { color: #E8F2EC; font-family: var(--mono); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
+body:has(.plein) .menu a { color: #7FA894; font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+body:has(.plein) .menu a:hover, body:has(.plein) .menu a[aria-current] { color: #E8F2EC; }
+body:has(.plein) .menu .bouton { background: transparent; color: #2BFF9A; box-shadow: inset 0 0 0 1px #2BFF9A; border-radius: 6px; }
+body:has(.plein) .menu .bouton:hover { background: #2BFF9A; color: #04120B; }
+body:has(.plein) .burger span { background: #E8F2EC; }
+body:has(.plein) .pied { border-top-color: rgba(255, 255, 255, .08); }
+body:has(.plein) .pied, body:has(.plein) .pied a { color: #5E7A6C; }
+@media (max-width: 860px) { body:has(.plein) .menu { background: var(--nuit); } }
+
+.carrousel.plein { padding: 0; height: calc(100svh - 84px); min-height: 560px; display: flex; flex-direction: column; scroll-margin-top: 0; background: var(--nuit); color: #E8F2EC; }
+.plein::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(color-mix(in srgb, var(--c-actif) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c-actif) 7%, transparent) 1px, transparent 1px);
+  background-size: 60px 60px; -webkit-mask-image: radial-gradient(70% 70% at 50% 45%, #000 30%, transparent 80%); mask-image: radial-gradient(70% 70% at 50% 45%, #000 30%, transparent 80%); transition: background-image .6s; }
+.plein .piste { flex: 1; min-height: 0; position: relative; }
+.plein .diapo { display: flex; position: relative; }
+.plein .ecran { margin: auto; width: 100%; max-width: 1280px; padding: 8px 56px 104px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.plein .visuel { position: relative; width: min(36vh, 340px); height: min(36vh, 340px); flex: none; max-width: none; }
+.plein .visuel .halo { position: absolute; inset: -38%; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 34%, transparent) 0%, color-mix(in srgb, var(--c) 7%, transparent) 45%, transparent 68%); }
+.plein .visuel .sphere { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+.plein .sphere .anneau { stroke: var(--anneau); stroke-dasharray: 4 6; }
+.plein .sphere .respire-g { filter: drop-shadow(0 0 40px color-mix(in srgb, var(--c) 40%, transparent)); }
+.plein .badge { margin: 34px 0 0; padding: 0; border: 0; background: none; backdrop-filter: none; font-family: var(--mono); font-size: 13px; letter-spacing: .3em; font-weight: 500; color: var(--c); }
+.plein .nom { margin-top: 8px; font-family: 'Figtree', sans-serif; font-weight: 600; text-transform: uppercase; font-size: clamp(52px, min(12vh, 16vw), 140px); line-height: .9; letter-spacing: -.04em;
+  background: linear-gradient(180deg, #fff 30%, color-mix(in srgb, var(--c) 70%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plein .phrase { margin-top: 18px; font-size: clamp(18px, 2.4vh, 22px); line-height: 1.45; color: #A9C4B6; max-width: 560px; }
+.plein .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: center; }
+.plein .bouton { background: var(--c); color: #04120B; border-radius: 6px; font-size: 17px; padding: 17px 30px; box-shadow: 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+.plein .bouton:hover { background: var(--c); color: #04120B; filter: brightness(1.1); transform: translateY(-1px); }
+.plein .note { margin-top: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4E7A65; }
+.js .plein .diapo:not(.actif) .visuel { opacity: .25; transform: scale(.88); }
+
+/* Dernier écran : comment ça marche */
+.plein .comment .ecran { max-width: 1140px; }
+.plein .comment h2 { font-family: 'Figtree', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(38px, 6vh, 60px); color: #E8F2EC; }
+.plein .comment-grille { margin-top: 28px; width: 100%; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; text-align: left; }
+.plein .comment .video-cadre { margin-top: 0; border-color: rgba(43, 255, 154, .25); box-shadow: 0 0 60px rgba(43, 255, 154, .12); }
+.plein .trois { list-style: none; counter-reset: n; display: grid; gap: 24px; padding: 0; margin: 0; }
+.plein .trois li { counter-increment: n; position: relative; padding-left: 62px; }
+.plein .trois li::before { content: "0" counter(n); position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: 15px; letter-spacing: .1em; color: #2BFF9A;
+  border: 1px solid rgba(43, 255, 154, .5); border-radius: 6px; padding: 6px 8px; }
+.plein .trois b { display: block; font-size: 19px; color: #E8F2EC; }
+.plein .trois span { display: block; margin-top: 4px; font-size: 16px; color: #A9C4B6; }
+.plein .lien { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #7FA894; text-decoration: none; }
+.plein .lien:hover { color: #2BFF9A; }
+
+/* Navigation en bas : 01 ÉCHO · 02 ARDOISE · … + flèches */
+.plein .commandes { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; padding: 0 24px; display: flex; justify-content: center; align-items: center; gap: 22px; pointer-events: none; z-index: 2; }
+.plein .commandes > * { pointer-events: auto; }
+.plein .onglets { gap: 4px; padding: 0; margin: 0; background: none; }
+.plein .onglet { border: 0; box-shadow: none; background: transparent; border-radius: 4px; padding: 8px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #4E7A65; }
+.plein .onglet i { font-style: normal; opacity: .7; margin-right: 4px; }
+.plein .onglet:hover { color: #E8F2EC; background: transparent; }
+.plein .onglet[aria-pressed="true"] { background: transparent; color: var(--c-actif); }
+.plein .fleche { width: 42px; height: 42px; border-radius: 6px; border-color: rgba(127, 168, 148, .35); background: transparent; color: #A9C4B6; }
+.plein .fleche:hover { background: var(--c-actif); border-color: var(--c-actif); color: #04120B; }
+.plein .fleche:disabled { background: transparent; color: #A9C4B6; }
+.plein .fleches { gap: 8px; }
+.plein .fenetre h2 { color: var(--vert); }
+.plein .onglet .court { display: none; }
+
+@media (max-width: 860px) {
+  .plein .comment-grille { grid-template-columns: 1fr; gap: 22px; }
+  .plein .diapo.comment { overflow-y: auto; }
+  .plein .ecran { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 640px) {
+  .carrousel.plein { height: calc(100svh - 68px); min-height: 520px; }
+  .plein .visuel { width: min(30vh, 260px); height: min(30vh, 260px); }
+  .plein .ecran { padding-bottom: 92px; }
+  .plein .fleches { display: none; }
+  .plein .onglet { padding: 8px 7px; font-size: 11px; letter-spacing: .12em; }
+  .plein .onglet i { display: none; }
+  .plein .onglet .long { display: none; }
+  .plein .onglet .court { display: inline; }
+  .plein .commandes { bottom: 16px; }
+  .plein .comment .ecran { padding-bottom: 120px; }
+  .plein .onglets { background: rgba(4, 7, 10, .85); border-radius: 8px; padding: 2px; }
+}
+@media (max-height: 640px) and (min-width: 641px) { .plein .visuel { width: 30vh; height: 30vh; } }
