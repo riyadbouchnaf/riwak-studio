@@ -95,7 +95,7 @@
       onglets.forEach(function (o, k) { o.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       points.forEach(function (p, k) { p.classList.toggle('on', k === i); });
       c.style.setProperty('--fond-actif', diapos[i].dataset.fond || '#F7F5F0');
-      c.style.setProperty('--c-actif', couleur(diapos[i]));
+      c.dataset.actif = (diapos[i].className.match(/agent-(\w+)/) || [])[1] || 'echo';
       volets.forEach(function (v) { var on = v.dataset.agent === diapos[i].id; v.hidden = !on; if (on) { v.classList.remove('apparait'); void v.offsetWidth; v.classList.add('apparait'); } });
       if (prec) prec.disabled = i === 0;
       if (suiv) suiv.disabled = i === diapos.length - 1;
@@ -191,6 +191,22 @@
   function ombre() { if (entete) entete.classList.toggle('defile', window.scrollY > 8); }
   window.addEventListener('scroll', ombre, { passive: true });
   ombre();
+
+  // Mode clair / sombre (retenu sur cet appareil)
+  function majTheme() {
+    var sombre = doc.dataset.theme === 'sombre';
+    document.querySelectorAll('.theme').forEach(function (b) { b.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre'); });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', sombre ? '#1B1D20' : '#F4EFE6');
+  }
+  if (!doc.dataset.theme) doc.dataset.theme = 'sombre';
+  majTheme();
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.theme')) return;
+    doc.dataset.theme = doc.dataset.theme === 'sombre' ? 'clair' : 'sombre';
+    try { localStorage.setItem('ra-theme', doc.dataset.theme); } catch (er) {}
+    majTheme();
+  });
 
   // Menu mobile
   var burger = document.querySelector('.burger');

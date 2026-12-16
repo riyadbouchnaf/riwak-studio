@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riwak Agents — Des agents IA pour les petites entreprises</title>
 <meta name="description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise. Écho relance vos factures impayées ; Radar et Ardoise arrivent bientôt.">
-<meta name="theme-color" content="#04070A">
+<meta name="theme-color" content="#1B1D20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}</script>
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:title" content="Riwak Agents — Des agents IA pour les petites entreprises">
 <meta property="og:description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise.">
@@ -22,29 +22,29 @@
     <a class="marque" href="index.html"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="url(#sph-mini)"/><rect x="19" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/><rect x="32" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/></svg>Riwak Agents</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Menu principal">
-      <a href="index.html">Accueil</a>
-      <a href="echo.html">Écho</a>
+      <a href="echo.html"><span class="pt-menu" style="--c:var(--echo)"></span>Écho</a>
+      <a href="ardoise.html"><span class="pt-menu" style="--c:var(--ardoise)"></span>Ardoise</a>
+      <a href="radar.html"><span class="pt-menu" style="--c:var(--radar)"></span>Radar</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="questions.html">Questions</a>
+      <button type="button" class="theme" aria-label="Passer en mode clair" title="Mode clair / sombre"><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
       <a class="bouton" href="https://app.riwakstudio.fr/" data-espace>Connexion</a>
     </nav>
   </div>
 </header>
 <main id="contenu">
 
-<section class="carrousel plein" aria-label="Les agents Riwak" style="--fond-actif:#04070A;--c-actif:#2BFF9A">
+<section class="carrousel plein" aria-label="Les agents Riwak">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#C9EBD6"/><stop offset="48%" stop-color="#2F7A55"/><stop offset="100%" stop-color="#103024"/></radialGradient>
+    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#D9FFEC"/><stop offset="45%" stop-color="#22B979"/><stop offset="100%" stop-color="#06301E"/></radialGradient>
     <radialGradient id="g-ardoise" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#E0E9FF"/><stop offset="45%" stop-color="#3D6FE8"/><stop offset="100%" stop-color="#081638"/></radialGradient>
-    <radialGradient id="g-radar" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#FFE3D2"/><stop offset="45%" stop-color="#F06A2A"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
+    <radialGradient id="g-radar" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#FFE3D2"/><stop offset="45%" stop-color="#E8642A"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
   </defs></svg>
-
   <div class="piste" tabindex="0" aria-live="polite">
 
-    <article class="diapo" id="echo" data-fond="#04070A" style="--c:#2BFF9A;--anneau:rgba(43,255,154,.45)" aria-label="Écho, 1 sur 4">
+    <article class="diapo agent-echo" id="echo" aria-label="Écho, 1 sur 4">
       <div class="ecran">
-        <div class="visuel scene-agent" aria-hidden="true">
-          <div class="halo"></div>
+        <div class="visuel" aria-hidden="true"><div class="halo"></div>
           <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
             <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
             <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-echo)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
@@ -52,15 +52,14 @@
         </div>
         <p class="badge entre">● Disponible</p>
         <h2 class="nom entre">Écho</h2>
-        <p class="phrase entre e1">Relance vos factures impayées.<br>Vous validez chaque envoi.</p>
-        <div class="actions entre e2"><a class="bouton" href="essai.html">Commencer à utiliser Écho</a></div>
+        <p class="phrase entre e1">Vos factures impayées, relancées pour vous.<br>Vous validez chaque envoi d'un clic.</p>
+        <div class="actions entre e2"><a class="bouton" href="essai.html">Confier mes relances à Écho</a><a class="lien" href="echo.html">Voir comment il marche →</a></div>
         <p class="note entre e2">14 jours gratuits · Sans carte bancaire · Rien à installer</p>
       </div>
     </article>
-    <article class="diapo" id="ardoise" data-fond="#04070A" style="--c:#6E9BFF;--anneau:rgba(110,155,255,.45)" aria-label="Ardoise, 2 sur 4">
+    <article class="diapo agent-ardoise" id="ardoise" aria-label="Ardoise, 2 sur 4">
       <div class="ecran">
-        <div class="visuel scene-agent" aria-hidden="true">
-          <div class="halo"></div>
+        <div class="visuel" aria-hidden="true"><div class="halo"></div>
           <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
             <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
             <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-ardoise)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
@@ -68,15 +67,14 @@
         </div>
         <p class="badge entre">◌ Bientôt</p>
         <h2 class="nom entre">Ardoise</h2>
-        <p class="phrase entre e1">Prépare vos devis en quelques minutes.</p>
-        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Ardoise">Être prévenu de sa sortie</button></div>
+        <p class="phrase entre e1">Vos devis prêts en quelques minutes, à votre nom.</p>
+        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Ardoise">Être prévenu de sa sortie</button><a class="lien" href="ardoise.html">Découvrir Ardoise →</a></div>
         
       </div>
     </article>
-    <article class="diapo" id="radar" data-fond="#04070A" style="--c:#FF8A4C;--anneau:rgba(255,138,76,.45)" aria-label="Radar, 3 sur 4">
+    <article class="diapo agent-radar" id="radar" aria-label="Radar, 3 sur 4">
       <div class="ecran">
-        <div class="visuel scene-agent" aria-hidden="true">
-          <div class="halo"></div>
+        <div class="visuel" aria-hidden="true"><div class="halo"></div>
           <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
             <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
             <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-radar)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
@@ -84,13 +82,13 @@
         </div>
         <p class="badge entre">◌ Bientôt</p>
         <h2 class="nom entre">Radar</h2>
-        <p class="phrase entre e1">Trouve de nouveaux clients pendant la nuit.</p>
-        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Radar">Être prévenu de sa sortie</button></div>
+        <p class="phrase entre e1">De nouveaux clients trouvés pendant que vous dormez.</p>
+        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Radar">Être prévenu de sa sortie</button><a class="lien" href="radar.html">Découvrir Radar →</a></div>
         
       </div>
     </article>
 
-    <article class="diapo comment" id="comment" data-fond="#04070A" style="--c:#2BFF9A" aria-label="Comment ça marche, 4 sur 4">
+    <article class="diapo comment agent-echo" id="comment" aria-label="Comment ça marche, 4 sur 4">
       <div class="ecran">
         <h2 class="entre">Comment ça marche</h2>
         <div class="comment-grille">
@@ -105,10 +103,8 @@
           </ol>
         </div>
         <div class="actions entre e2">
-          <a class="bouton" href="essai.html">Commencer à utiliser Écho</a>
+          <a class="bouton" href="essai.html">Confier mes relances à Écho</a>
           <a class="lien" href="echo.html">Tout savoir sur Écho →</a>
-          <a class="lien" href="tarifs.html">Tarifs</a>
-          <a class="lien" href="questions.html">Questions</a>
         </div>
       </div>
     </article>
@@ -116,10 +112,10 @@
 
   <div class="commandes">
     <div class="onglets" role="group" aria-label="Choisir un agent">
-      <button type="button" class="onglet" data-aller="0"><i>01</i> Écho</button>
-      <button type="button" class="onglet" data-aller="1"><i>02</i> Ardoise</button>
-      <button type="button" class="onglet" data-aller="2"><i>03</i> Radar</button>
-      <button type="button" class="onglet" data-aller="3"><i>04</i> <span class="long">Comment ça marche</span><span class="court">Comment ?</span></button>
+      <button type="button" class="onglet" data-aller="0">Écho</button>
+      <button type="button" class="onglet" data-aller="1">Ardoise</button>
+      <button type="button" class="onglet" data-aller="2">Radar</button>
+      <button type="button" class="onglet" data-aller="3"><span class="long">Comment ça marche</span><span class="court">Comment ?</span></button>
     </div>
     <div class="fleches">
       <button type="button" class="fleche" data-pas="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
