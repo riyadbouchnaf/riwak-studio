@@ -34,102 +34,25 @@
 </header>
 <main id="contenu">
 
-<section class="carrousel plein" aria-label="Les agents Riwak">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <radialGradient id="g-echo" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#D9FFEC"/><stop offset="45%" stop-color="#22B979"/><stop offset="100%" stop-color="#06301E"/></radialGradient>
-    <radialGradient id="g-ardoise" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#E0E9FF"/><stop offset="45%" stop-color="#3D6FE8"/><stop offset="100%" stop-color="#081638"/></radialGradient>
-    <radialGradient id="g-radar" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#FFE3D2"/><stop offset="45%" stop-color="#E8642A"/><stop offset="100%" stop-color="#3F1307"/></radialGradient>
-  </defs></svg>
-  <div class="piste" tabindex="0" aria-live="polite">
-
-    <article class="diapo agent-echo" id="echo" aria-label="Écho, 1 sur 4">
-      <div class="ecran">
-        <div class="visuel" aria-hidden="true"><div class="halo"></div>
-          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
-            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
-            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-echo)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
-          </svg>
-        </div>
-        <p class="badge entre">● Disponible</p>
-        <h2 class="nom entre">Écho</h2>
-        <p class="phrase entre e1">Vos factures impayées, relancées pour vous.<br>Vous validez chaque envoi d'un clic.</p>
-        <div class="actions entre e2"><a class="bouton" href="essai.html">Confier mes relances à Écho</a><a class="lien" href="echo.html">Voir comment il marche →</a></div>
-        <p class="note entre e2">14 jours gratuits · Sans carte bancaire · Rien à installer</p>
+<section class="accueil-comment agent-echo">
+  <div class="conteneur">
+    <h1 class="monte">Comment ça marche</h1>
+    <div class="comment-grille">
+      <div class="video-cadre monte d1">
+        <video class="video-echo" src="assets/echo-presentation.mp4" poster="assets/echo-presentation.jpg" muted playsinline loop preload="metadata" aria-label="Vidéo de présentation d'Écho"></video>
+        <button class="video-son" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Regarder avec le son</button>
       </div>
-    </article>
-    <article class="diapo agent-ardoise" id="ardoise" aria-label="Ardoise, 2 sur 4">
-      <div class="ecran">
-        <div class="visuel" aria-hidden="true"><div class="halo"></div>
-          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
-            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
-            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-ardoise)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
-          </svg>
-        </div>
-        <p class="badge entre">◌ Bientôt</p>
-        <h2 class="nom entre">Ardoise</h2>
-        <p class="phrase entre e1">Vos devis prêts en quelques minutes, à votre nom.</p>
-        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Ardoise">Être prévenu de sa sortie</button><a class="lien" href="ardoise.html">Découvrir Ardoise →</a></div>
-        
-      </div>
-    </article>
-    <article class="diapo agent-radar" id="radar" aria-label="Radar, 3 sur 4">
-      <div class="ecran">
-        <div class="visuel" aria-hidden="true"><div class="halo"></div>
-          <svg class="sphere" viewBox="0 0 400 400" aria-hidden="true">
-            <circle class="anneau" cx="200" cy="200" r="190"/><circle class="anneau a2" cx="200" cy="200" r="190"/>
-            <g class="respire-g"><circle cx="200" cy="200" r="112" fill="url(#g-radar)"/><rect x="162" y="178" width="17" height="44" rx="8.5" fill="#fff"/><rect x="221" y="178" width="17" height="44" rx="8.5" fill="#fff"/></g>
-          </svg>
-        </div>
-        <p class="badge entre">◌ Bientôt</p>
-        <h2 class="nom entre">Radar</h2>
-        <p class="phrase entre e1">De nouveaux clients trouvés pendant que vous dormez.</p>
-        <div class="actions entre e2"><button type="button" class="bouton" data-prevenir="Radar">Être prévenu de sa sortie</button><a class="lien" href="radar.html">Découvrir Radar →</a></div>
-        
-      </div>
-    </article>
-
-    <article class="diapo comment agent-echo" id="comment" aria-label="Comment ça marche, 4 sur 4">
-      <div class="ecran">
-        <h2 class="entre">Comment ça marche</h2>
-        <div class="comment-grille">
-          <div class="video-cadre entre e1">
-            <video class="video-echo" src="assets/echo-presentation.mp4" poster="assets/echo-presentation.jpg" muted playsinline loop preload="metadata" aria-label="Vidéo de présentation d'Écho"></video>
-            <button class="video-son" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Regarder avec le son</button>
-          </div>
-          <ol class="trois entre e2">
-            <li><b>Inscrivez-vous</b><span>Votre e-mail et le nom de votre entreprise. Sans carte bancaire.</span></li>
-            <li><b>Ajoutez Écho en copie</b><span>Envoyez vos factures comme d'habitude, avec l'adresse d'Écho en copie.</span></li>
-            <li><b>Validez d'un clic</b><span>Si un paiement tarde, Écho prépare la relance. Rien ne part sans votre accord.</span></li>
-          </ol>
-        </div>
-        <div class="actions entre e2">
-          <a class="bouton" href="essai.html">Confier mes relances à Écho</a>
-          <a class="lien" href="echo.html">Tout savoir sur Écho →</a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="commandes">
-    <div class="onglets" role="group" aria-label="Choisir un agent">
-      <button type="button" class="onglet" data-aller="0">Écho</button>
-      <button type="button" class="onglet" data-aller="1">Ardoise</button>
-      <button type="button" class="onglet" data-aller="2">Radar</button>
-      <button type="button" class="onglet" data-aller="3"><span class="long">Comment ça marche</span><span class="court">Comment ?</span></button>
+      <ol class="trois monte d2">
+        <li><b>Inscrivez-vous</b><span>Votre e-mail et le nom de votre entreprise. Sans carte bancaire.</span></li>
+        <li><b>Ajoutez Écho en copie</b><span>Envoyez vos factures comme d'habitude, avec l'adresse d'Écho en copie.</span></li>
+        <li><b>Validez d'un clic</b><span>Si un paiement tarde, Écho prépare la relance. Rien ne part sans votre accord.</span></li>
+      </ol>
     </div>
-    <div class="fleches">
-      <button type="button" class="fleche" data-pas="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="fleche" data-pas="1" aria-label="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="actions monte d2">
+      <a class="bouton" href="essai.html">Confier mes relances à Écho</a>
+      <a class="lien" href="echo.html">Tout savoir sur Écho →</a>
     </div>
   </div>
-
-  <dialog class="fenetre" aria-labelledby="fenetre-titre">
-    <button type="button" class="fermer" aria-label="Fermer">×</button>
-    <h2 id="fenetre-titre">Être prévenu</h2>
-    <p class="fenetre-texte"></p>
-    <iframe title="Formulaire pour être prévenu" loading="lazy"></iframe>
-    <p class="note">Le formulaire ne s'affiche pas ? <a class="fenetre-lien" href="https://tally.so/r/DqN8gX" target="_blank" rel="noopener">Ouvrez-le ici</a>.</p>
-  </dialog>
 </section>
 
 </main>
@@ -146,5 +69,5 @@
 </footer>
 <script src="assets/site.js" defer></script>
 </body>
-<!-- Accueil plein écran : Écho, Ardoise, Radar, comment ça marche (16 décembre 2026) -->
+<!-- Accueil : comment ça marche, vidéo et 3 étapes (16 décembre 2026) -->
 </html>

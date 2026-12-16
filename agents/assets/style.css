@@ -756,3 +756,11 @@ html[data-theme="sombre"] .badge, html[data-theme="sombre"] .lien, html[data-the
 html[data-theme="sombre"] a:not(.bouton):not(.marque):not(#menu a), html[data-theme="sombre"] .jalon .quand, html[data-theme="sombre"] .offre .montant,
 html[data-theme="sombre"] .faq summary::after, html[data-theme="sombre"] .fenetre h2 { color: color-mix(in srgb, var(--c, var(--echo)) 60%, #fff); }
 html[data-theme="sombre"] .badge { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent); }
+
+/* Accueil : uniquement « Comment ça marche » */
+.accueil-comment { min-height: calc(100svh - 84px - 90px); display: flex; align-items: center; padding: 40px 0 60px;
+  background: radial-gradient(60% 55% at 50% 30%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
+.accueil-comment .conteneur { width: 100%; text-align: center; }
+.accueil-comment h1 { font-size: clamp(42px, 6vw, 64px); }
+.accueil-comment .comment-grille { margin-top: 40px; }
+.accueil-comment .actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: center; }
