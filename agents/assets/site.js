@@ -21,27 +21,8 @@
   }
   preparerRevele();
 
-  // L'application vérifie la session et affiche la connexion si nécessaire.
-  var APPLI = 'https://app.riwakstudio.fr/';
-  var liensEssai = new WeakMap();
-  function preparerCompte() {
-    var aUnCompte = /(?:^|;\s*)riwak_connecte=1(?:;|$)/.test(document.cookie);
-    document.querySelectorAll('[data-espace]').forEach(function (a) {
-      a.textContent = aUnCompte ? 'Mon espace' : 'Connexion';
-    });
-    document.querySelectorAll('a[href="essai.html"], a[data-essai]').forEach(function (a) {
-      if (!liensEssai.has(a)) {
-        liensEssai.set(a, a.textContent);
-        a.setAttribute('data-essai', '');
-      }
-      a.href = aUnCompte ? APPLI : 'essai.html';
-      a.textContent = aUnCompte ? 'Mon espace' : liensEssai.get(a);
-    });
-    if (aUnCompte && /\/essai\.html$/.test(location.pathname)) location.replace(APPLI);
-  }
-  preparerCompte();
-  window.addEventListener('pageshow', preparerCompte);
-  window.addEventListener('focus', preparerCompte);
+  // Espace client retiré pour l'instant : tout se passe par e-mail avec Écho.
+  function preparerCompte() {}
 
   // Vidéo de présentation : lecture muette quand elle est visible, bouton pour le son
   var obsVideo = null;
