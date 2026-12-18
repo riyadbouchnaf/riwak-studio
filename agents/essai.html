@@ -11,6 +11,7 @@
 <link rel="preload" href="fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}</script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://tally.so">
 <meta property="og:title" content="Essai gratuit de 14 jours — Riwak Agents">
 <meta property="og:description" content="Essayez Écho gratuitement pendant 14 jours, sans carte bancaire.">
 <meta property="og:locale" content="fr_FR">
@@ -43,7 +44,7 @@
 <section style="padding:16px 0 96px">
   <div class="etroit">
     <div class="formulaire">
-      <iframe src="https://tally.so/embed/EqX0W4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1" title="Formulaire d'essai gratuit" loading="lazy"></iframe>
+      <iframe data-tally-src="https://tally.so/embed/EqX0W4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" title="Formulaire d'essai gratuit" width="100%" height="560" style="min-height:0"></iframe>
     </div>
     <p>29 € par mois. Les 10 premiers abonnés paient 19 € par mois tant que leur abonnement reste actif sans interruption. <a href="tarifs.html">Voir les tarifs</a>.</p>
     <p class="note">Le formulaire ne s'affiche pas ? <a href="https://tally.so/r/EqX0W4" target="_blank" rel="noopener">Ouvrez-le ici</a>, ou écrivez-nous à <a href="mailto:contact@riwakstudio.fr">contact@riwakstudio.fr</a>.</p>
@@ -63,5 +64,6 @@
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
+<script>(function(){var w="https://tally.so/widgets/embed.js";function v(){if(typeof Tally!=="undefined"){Tally.loadEmbeds()}else{document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})}}if(typeof Tally!=="undefined"){v()}else{var s=document.createElement("script");s.src=w;s.onload=v;s.onerror=v;document.body.appendChild(s)}})();</script>
 </body>
 </html>
