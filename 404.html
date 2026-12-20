@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: 'Outfit'; src: url('/agents/fonts/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('/agents/fonts/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center;
+    font-family: 'Figtree', system-ui, sans-serif; color: #D9DDD8;
+    background: radial-gradient(60% 55% at 50% 35%, rgba(31, 212, 136, .14), transparent 70%), #1B1D20; }
+  main { max-width: 520px; }
+  .sphere { width: 96px; height: 96px; margin: 0 auto 28px; }
+  .code { font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: .2em; color: #5FE2A0; font-size: 15px; }
+  h1 { font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: -.02em; color: #F7F5F0;
+    font-size: clamp(32px, 7vw, 48px); line-height: 1.1; margin: 10px 0 0; }
+  p { font-size: 18px; line-height: 1.6; color: #A9B0AA; margin: 18px 0 0; }
+  a.bouton { display: inline-block; margin-top: 32px; padding: 15px 28px; border-radius: 999px; background: #1FD488;
+    color: #0C2318; font-weight: 600; text-decoration: none; font-size: 17px; }
+  a.bouton:hover { background: #46E0A0; }
+  a.bouton:focus-visible { outline: 3px solid #F7F5F0; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="sphere" viewBox="0 0 56 56" aria-hidden="true"><defs><radialGradient id="s" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#D9FFEC"/><stop offset="45%" stop-color="#1FD488"/><stop offset="100%" stop-color="#03301C"/></radialGradient></defs><circle cx="28" cy="28" r="28" fill="url(#s)"/><rect x="19" y="24" width="5" height="9" rx="2.5" fill="#F7F5F0"/><rect x="32" y="24" width="5" height="9" rx="2.5" fill="#F7F5F0"/></svg>
+  <div class="code">ERREUR 404</div>
+  <h1>Cette page n'existe pas.</h1>
+  <p>Le lien est peut-être incomplet, ou la page a été déplacée.</p>
+  <a class="bouton" id="retour" href="/">Revenir à l'accueil</a>
+</main>
+<script>
+  // Sur les pages Riwak Agents, le bouton ramène à l'accueil de Riwak Agents
+  if (location.pathname.indexOf('/agents') === 0) document.getElementById('retour').href = '/agents/';
+</script>
+</body>
+</html>

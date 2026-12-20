@@ -764,3 +764,9 @@ html[data-theme="sombre"] .badge { border-color: color-mix(in srgb, var(--c) 55%
 .accueil-comment h1 { font-size: clamp(42px, 6vw, 64px); }
 .accueil-comment .comment-grille { margin-top: 40px; }
 .accueil-comment .actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: center; }
+/* Accueil : promesse en haut (20 décembre 2026) */
+.accueil-comment .accroche { margin: 22px auto 0; max-width: 600px; font-size: clamp(18px, 2.2vw, 21px); color: var(--doux); }
+.accueil-comment .actions:first-of-type { margin-top: 30px; }
+.accueil-comment > .conteneur > .note { margin-top: 14px; }
+.accueil-comment .titre-comment { margin-top: 72px; font-size: clamp(30px, 4vw, 42px); }
+@media (max-width: 640px) { .accueil-comment h1 { font-size: 38px; } .accueil-comment .titre-comment { margin-top: 56px; } }

@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riwak Agents — Des agents IA pour les petites entreprises</title>
-<meta name="description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise. Écho relance vos factures impayées ; Radar et Ardoise arrivent bientôt.">
+<meta name="description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise. Écho relance vos factures impayées à votre place : vous validez chaque envoi d'un clic. 14 jours gratuits, sans carte bancaire.">
 <meta name="theme-color" content="#1B1D20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}</script>
 <link rel="stylesheet" href="assets/style.css">
+<meta property="og:image" content="https://riwakstudio.fr/agents/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Écho, l'agent IA de Riwak Agents qui relance vos factures impayées">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Riwak Agents — Des agents IA pour les petites entreprises">
 <meta property="og:description" content="Des agents IA pour les petites entreprises, au prix d'une petite entreprise.">
 <meta property="og:locale" content="fr_FR">
@@ -23,8 +28,6 @@
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Menu principal">
       <a href="echo.html"><span class="pt-menu" style="--c:var(--echo)"></span>Écho</a>
-      <a href="ardoise.html"><span class="pt-menu" style="--c:var(--ardoise)"></span>Ardoise</a>
-      <a href="radar.html"><span class="pt-menu" style="--c:var(--radar)"></span>Radar</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="questions.html">Questions</a>
       <button type="button" class="theme" aria-label="Passer en mode clair" title="Mode clair / sombre"><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
@@ -36,7 +39,11 @@
 
 <section class="accueil-comment agent-echo">
   <div class="conteneur">
-    <h1 class="monte">Comment ça marche</h1>
+    <h1 class="monte">Vos factures impayées,<br><em>relancées pour&nbsp;vous.</em></h1>
+    <p class="accroche monte d1">Écho prépare chaque relance au bon moment. Vous la validez d'un clic, rien ne part sans vous.</p>
+    <div class="actions monte d1"><a class="bouton" href="essai.html">Essayer gratuitement 14 jours</a></div>
+    <p class="note monte d1">Sans&nbsp;carte&nbsp;bancaire · Rien&nbsp;à&nbsp;installer · Sans&nbsp;engagement</p>
+    <h2 class="titre-comment monte d2">Comment ça marche</h2>
     <div class="comment-grille">
       <div class="video-cadre monte d1">
         <video class="video-echo" src="assets/echo-presentation.mp4" poster="assets/echo-presentation.jpg" muted playsinline loop preload="metadata" aria-label="Vidéo de présentation d'Écho"></video>
@@ -69,5 +76,5 @@
 </footer>
 <script src="assets/site.js" defer></script>
 </body>
-<!-- Accueil : comment ça marche, vidéo et 3 étapes (16 décembre 2026) -->
+<!-- Accueil : promesse, essai, puis comment ça marche (20 décembre 2026) -->
 </html>
