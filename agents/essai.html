@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}try{if(localStorage.getItem("ra-inscrit"))document.documentElement.dataset.inscrit="1"}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=24b">
 <meta property="og:image" content="https://riwakstudio.fr/agents/assets/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,6 +38,7 @@
 </header>
 <main id="contenu">
 
+<style>html[data-inscrit] #bloc-essai,#bloc-pret[hidden]{display:none!important}</style>
 <div id="bloc-essai">
 <section class="page-titre">
   <div class="etroit">
@@ -57,7 +58,7 @@
 </section>
 </div>
 
-<section class="pret" id="bloc-pret" aria-live="polite">
+<section class="pret" id="bloc-pret" aria-live="polite" hidden>
   <div class="conteneur deux pret-grille">
     <div>
       <svg class="pret-sphere" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="url(#sph-mini)"/><rect x="19" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/><rect x="32" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/></svg>
@@ -81,6 +82,7 @@
     </div>
   </div>
 </section>
+<script>if(document.documentElement.dataset.inscrit){document.getElementById("bloc-pret").hidden=false;document.getElementById("bloc-essai").hidden=true}</script>
 
 </main>
 <footer class="pied">
@@ -94,7 +96,7 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=24b" defer></script>
 <script>(function(){var w="https://tally.so/widgets/embed.js";function v(){if(typeof Tally!=="undefined"){Tally.loadEmbeds()}else{document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})}}if(typeof Tally!=="undefined"){v()}else{var s=document.createElement("script");s.src=w;s.onload=v;s.onerror=v;document.body.appendChild(s)}})();</script>
 </body>
 </html>

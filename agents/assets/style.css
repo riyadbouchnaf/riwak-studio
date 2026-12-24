@@ -772,7 +772,7 @@ html[data-theme="sombre"] .badge { border-color: color-mix(in srgb, var(--c) 55%
 @media (max-width: 640px) { .accueil-comment h1 { font-size: 38px; } .accueil-comment .titre-comment { margin-top: 56px; } }
 
 /* Page d'essai : formulaire, ou « Écho est prêt » une fois inscrit (24 décembre 2026) */
-html[data-inscrit] #bloc-essai, html:not([data-inscrit]) #bloc-pret { display: none; }
+#bloc-essai[hidden], #bloc-pret[hidden] { display: none; }
 .pret { padding: 64px 0 96px; }
 .pret-grille { align-items: center; }
 .pret-sphere { width: 84px; height: 84px; display: block; margin-bottom: 26px; }

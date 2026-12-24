@@ -45,6 +45,8 @@
     });
     var bloc = document.getElementById('bloc-pret');
     if (!bloc) return;
+    bloc.hidden = !i;
+    document.getElementById('bloc-essai').hidden = !!i;
     if (!i) { chargerFormulaire(); return; }
     var el = function (n) { return bloc.querySelector('[data-pret="' + n + '"]'); };
     var fin = i.date ? new Date(i.date) : null;
