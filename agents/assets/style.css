@@ -798,3 +798,25 @@ html[data-theme="sombre"] .badge { border-color: color-mix(in srgb, var(--c) 55%
 .mq-pdf i { flex: none; font-style: normal; font-size: 11px; font-weight: 600; color: #fff; background: #B93A2B; border-radius: 4px; padding: 3px 6px; }
 .maquette .mq-suite { margin: 0; padding: 15px 22px; background: var(--echo); color: #fff; font-size: 15px; font-weight: 600; }
 .adresse .bouton { font-family: inherit; }
+
+/* Modèles de relance (kit) */
+.kit { padding: 8px 0 96px; }
+.kit-actions { padding-top: 6px; }
+.modele { margin-bottom: 56px; }
+.modele-quand { display: inline-block; margin: 0 0 12px; padding: 6px 14px; border-radius: 20px; background: var(--vert-clair); color: var(--titre-c); font-size: 15px; font-weight: 600; }
+.kit h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.modele-pourquoi { margin: 8px 0 18px; color: var(--doux); }
+.modele-mail { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
+.modele-objet { margin: 0; padding: 14px 22px; border-bottom: 1px solid var(--ligne); display: flex; gap: 14px; }
+.modele-objet span { flex: none; color: var(--gris); font-size: 15px; }
+.modele-objet b { font-weight: 600; color: var(--titre-c); }
+.modele-mail pre { margin: 0; padding: 20px 22px; font: inherit; font-size: 17px; line-height: 1.6; color: var(--texte); white-space: pre-wrap; overflow-wrap: anywhere; }
+.modele .bouton { font-family: inherit; }
+.kit > .etroit > h2 { margin: 48px 0 12px; }
+.kit > .etroit > p + p { margin-top: 12px; }
+.kit-liste { margin: 16px 0 24px; padding-left: 20px; display: grid; gap: 12px; color: var(--doux); }
+.kit-liste b { color: var(--titre-c); }
+.kit-appel { margin-bottom: 64px; }
+.kit-etapes { margin: 18px 0 24px; padding-left: 22px; display: grid; gap: 10px; color: var(--doux); }
+.kit-etapes b { color: var(--titre-c); }
+.kit-appel .note { margin-top: 14px; }

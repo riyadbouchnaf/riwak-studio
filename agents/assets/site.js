@@ -65,7 +65,7 @@
     if (jour && termine) {
       var a = document.createElement('a'); a.href = 'tarifs.html'; a.textContent = 'Voir les tarifs';
       el('fin').append('Pas encore abonné ? ', a);
-    } else if (jour) el('fin').textContent = "Essai gratuit jusqu'au " + jour + '.';
+    } else if (jour) el('fin').textContent = "L'essai dure 14 jours à partir de votre première inscription.";
     el('mail').hidden = !i.email || !!termine;
     el('autre').textContent = i.email ? "Ce n'est pas vous ?" : 'Pas encore inscrit ?';
   }
@@ -82,6 +82,15 @@
     window.scrollTo(0, 0);
     var t = document.querySelector('[data-pret="titre"]');
     if (t) t.focus({ preventScroll: true });
+  });
+  // Modèles de relance : copie l'objet et le texte
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copier]');
+    if (!b) return;
+    var m = document.getElementById(b.dataset.copier), corps = m.querySelector('[data-corps]');
+    var dire = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copier ce modèle'; }, 2500); };
+    var choisir = function () { var s = getSelection(), r = document.createRange(); r.selectNodeContents(corps); s.removeAllRanges(); s.addRange(r); dire('Texte sélectionné : Ctrl + C'); };
+    if (navigator.clipboard) navigator.clipboard.writeText('Objet : ' + m.querySelector('[data-objet]').textContent + '\n\n' + corps.textContent).then(function () { dire('Copié'); }, choisir); else choisir();
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-echo]');
