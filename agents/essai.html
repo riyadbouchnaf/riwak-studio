@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"sombre"}catch(e){document.documentElement.dataset.theme="sombre"}try{if(localStorage.getItem("ra-inscrit"))document.documentElement.dataset.inscrit="1"}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:image" content="https://riwakstudio.fr/agents/assets/partage.png">
 <meta property="og:image:width" content="1200">
@@ -38,6 +38,7 @@
 </header>
 <main id="contenu">
 
+<div id="bloc-essai">
 <section class="page-titre">
   <div class="etroit">
     <h1 class="monte" style="font-size:clamp(40px,5.4vw,60px)">Essayez Écho gratuitement.</h1>
@@ -50,7 +51,34 @@
       <iframe data-tally-src="https://tally.so/embed/EqX0W4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" title="Formulaire d'essai gratuit" width="100%" height="560" style="min-height:0"></iframe>
     </div>
     <p>29 € par mois. Les 10 premiers abonnés paient 19 € par mois tant que leur abonnement reste actif sans interruption. <a href="tarifs.html">Voir les tarifs</a>.</p>
+    <p class="deja">Déjà inscrit ? <button type="button" class="lien-bouton" data-echo="voir">Voir l'adresse d'Écho</button></p>
     <p class="note">Le formulaire ne s'affiche pas ? <a href="https://tally.so/r/EqX0W4" target="_blank" rel="noopener">Ouvrez-le ici</a>, ou écrivez-nous à <a href="mailto:contact@riwakstudio.fr">contact@riwakstudio.fr</a>.</p>
+  </div>
+</section>
+</div>
+
+<section class="pret" id="bloc-pret" aria-live="polite">
+  <div class="conteneur deux pret-grille">
+    <div>
+      <svg class="pret-sphere" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="url(#sph-mini)"/><rect x="19" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/><rect x="32" y="20" width="5" height="16" rx="2.5" fill="#F7F5F0"/></svg>
+      <h1 data-pret="titre" tabindex="-1">Écho est prêt.</h1>
+      <p class="intro" data-pret="intro">Mettez cette adresse en copie (Cc) quand vous envoyez une facture à un client.</p>
+      <div class="adresse"><b id="adresse-echo">echo@agents.riwakstudio.fr</b><button type="button" class="bouton" data-echo="copier">Copier</button></div>
+      <ul class="pret-infos">
+        <li data-pret="email" hidden>Envoyez vos factures depuis <b></b></li>
+        <li data-pret="fin" hidden></li>
+        <li data-pret="mail">Le mode d'emploi arrive aussi par e-mail. Pensez à regarder vos indésirables.</li>
+      </ul>
+      <p class="note"><span data-pret="autre">Ce n'est pas vous ?</span> <button type="button" class="lien-bouton" data-echo="oublier">Revenir au formulaire</button></p>
+    </div>
+    <div class="maquette" role="img" aria-label="Exemple d'e-mail : la facture est envoyée au client, avec l'adresse d'Écho dans le champ Cc et la facture jointe en PDF">
+      <div class="mq-barre">Votre prochaine facture</div>
+      <div class="mq-ligne"><span>À</span><b>client@atelier-durand.fr</b></div>
+      <div class="mq-ligne mq-cc"><span>Cc</span><b>echo@agents.riwakstudio.fr</b></div>
+      <div class="mq-ligne"><span>Objet</span><b>Facture n° 2026-014</b></div>
+      <div class="mq-corps"><p>Bonjour,</p><p>Vous trouverez ci-joint notre facture.</p><div class="mq-pdf"><i>PDF</i>Facture-2026-014.pdf</div></div>
+      <p class="mq-suite">Écho vous confirme par e-mail qu'il suit la facture.</p>
+    </div>
   </div>
 </section>
 

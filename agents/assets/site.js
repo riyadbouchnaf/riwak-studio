@@ -21,8 +21,81 @@
   }
   preparerRevele();
 
-  // Espace client retiré pour l'instant : tout se passe par e-mail avec Écho.
-  function preparerCompte() {}
+  // Pas de compte en ligne : l'inscription à l'essai est retenue sur cet appareil (ra-inscrit).
+  // Une fois inscrit, la page d'essai montre « Écho est prêt » à la place du formulaire.
+  var FORM_ESSAI = 'EqX0W4', CLE_INSCRIT = 'ra-inscrit', ESSAI_JOURS = 14, inscritVisite = null;
+  function lireInscrit() {
+    try { return JSON.parse(localStorage.getItem(CLE_INSCRIT) || 'null') || inscritVisite; } catch (e) { return inscritVisite; }
+  }
+  function garderInscrit(i) {
+    inscritVisite = i;
+    try { if (i) localStorage.setItem(CLE_INSCRIT, JSON.stringify(i)); else localStorage.removeItem(CLE_INSCRIT); } catch (e) {}
+  }
+  function chargerFormulaire() {
+    var f = document.querySelector('iframe[data-tally-src]:not([src])');
+    if (!f || doc.dataset.inscrit) return;
+    if (window.Tally) window.Tally.loadEmbeds(); else f.src = f.dataset.tallySrc;
+  }
+  function preparerCompte() {
+    var i = lireInscrit();
+    if (i) doc.dataset.inscrit = '1'; else delete doc.dataset.inscrit;
+    document.querySelectorAll('a.bouton[href="essai.html"]').forEach(function (a) {
+      if (!a.dataset.texte) a.dataset.texte = a.textContent;
+      a.textContent = i ? (a.closest('#menu') ? 'Mon Écho' : "Voir l'adresse d'Écho") : a.dataset.texte;
+    });
+    var bloc = document.getElementById('bloc-pret');
+    if (!bloc) return;
+    if (!i) { chargerFormulaire(); return; }
+    var el = function (n) { return bloc.querySelector('[data-pret="' + n + '"]'); };
+    var fin = i.date ? new Date(i.date) : null;
+    if (fin) fin.setDate(fin.getDate() + ESSAI_JOURS);
+    var jour = fin && fin.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (fin) fin.setHours(23, 59, 59);
+    var termine = fin && new Date() > fin;
+    el('titre').textContent = termine ? 'Votre essai est terminé.' : (i.email ? 'Écho est prêt.' : "L'adresse d'Écho");
+    el('intro').textContent = termine
+      ? 'Si vous êtes abonné, rien ne change : gardez cette adresse en copie (Cc) de vos factures.'
+      : 'Mettez cette adresse en copie (Cc) quand vous envoyez une facture à un client.';
+    el('email').hidden = !i.email;
+    el('email').querySelector('b').textContent = i.email || '';
+    el('fin').hidden = !jour;
+    el('fin').textContent = '';
+    if (jour && termine) {
+      var a = document.createElement('a'); a.href = 'tarifs.html'; a.textContent = 'Voir les tarifs';
+      el('fin').append('Pas encore abonné ? ', a);
+    } else if (jour) el('fin').textContent = "Essai gratuit jusqu'au " + jour + '.';
+    el('mail').hidden = !i.email || !!termine;
+    el('autre').textContent = i.email ? "Ce n'est pas vous ?" : 'Pas encore inscrit ?';
+  }
+  // Tally prévient la page quand l'inscription est bien envoyée
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://tally.so' || typeof e.data !== 'string' || e.data.indexOf('Tally.FormSubmitted') === -1) return;
+    var p;
+    try { p = JSON.parse(e.data).payload; } catch (er) { return; }
+    if (!p || p.formId !== FORM_ESSAI) return;
+    var champ = (p.fields || []).filter(function (f) { return f.type === 'INPUT_EMAIL'; })[0];
+    var v = champ && champ.answer && (champ.answer.value || champ.answer.raw);
+    garderInscrit({ email: typeof v === 'string' ? v.trim() : '', date: new Date().toISOString() });
+    preparerCompte();
+    window.scrollTo(0, 0);
+    var t = document.querySelector('[data-pret="titre"]');
+    if (t) t.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-echo]');
+    if (!b) return;
+    if (b.dataset.echo === 'copier') {
+      var ad = document.getElementById('adresse-echo');
+      var dire = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copier'; }, 2000); };
+      var choisir = function () { var s = getSelection(); s.removeAllRanges(); var r = document.createRange(); r.selectNodeContents(ad); s.addRange(r); dire('Ctrl + C'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(ad.textContent).then(function () { dire('Copiée'); }, choisir); else choisir();
+      return;
+    }
+    if (b.dataset.echo === 'voir') inscritVisite = {};   // seulement pour cette visite
+    if (b.dataset.echo === 'oublier') garderInscrit(null);
+    preparerCompte();
+    window.scrollTo(0, 0);
+  });
 
   // Vidéo de présentation : lecture muette quand elle est visible, bouton pour le son
   var obsVideo = null;
@@ -49,6 +122,8 @@
     });
   }
   preparerVideo();
+
+  preparerCompte();
 
   // Accueil en slides : l'équipe, puis un agent par diapo (chacun sa couleur)
   var FORM_PREVENIR = 'DqN8gX';

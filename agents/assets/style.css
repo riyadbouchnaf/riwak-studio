@@ -770,3 +770,31 @@ html[data-theme="sombre"] .badge { border-color: color-mix(in srgb, var(--c) 55%
 .accueil-comment > .conteneur > .note { margin-top: 14px; }
 .accueil-comment .titre-comment { margin-top: 72px; font-size: clamp(30px, 4vw, 42px); }
 @media (max-width: 640px) { .accueil-comment h1 { font-size: 38px; } .accueil-comment .titre-comment { margin-top: 56px; } }
+
+/* Page d'essai : formulaire, ou « Écho est prêt » une fois inscrit (24 décembre 2026) */
+html[data-inscrit] #bloc-essai, html:not([data-inscrit]) #bloc-pret { display: none; }
+.pret { padding: 64px 0 96px; }
+.pret-grille { align-items: center; }
+.pret-sphere { width: 84px; height: 84px; display: block; margin-bottom: 26px; }
+.pret h1 { font-size: clamp(38px, 5vw, 56px); outline: none; }
+.pret .intro { margin-top: 16px; }
+.adresse { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; justify-content: space-between; padding: 12px 12px 12px 22px; background: var(--vert-clair); border: 1.5px solid var(--echo); border-radius: 18px; }
+.adresse b { font-size: clamp(17px, 2vw, 20px); font-weight: 600; color: var(--titre-c); overflow-wrap: anywhere; }
+.pret-infos { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 10px; color: var(--doux); }
+.pret-infos b { color: var(--titre-c); font-weight: 600; overflow-wrap: anywhere; }
+.pret-infos [hidden] { display: none; }
+.lien-bouton { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--titre-c); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.deja { margin-top: 18px; }
+.maquette { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 18px; box-shadow: var(--ombre); overflow: hidden; font-size: 16px; color: var(--texte); }
+.mq-barre { padding: 14px 22px; font-size: 14px; font-weight: 600; color: var(--gris); border-bottom: 1px solid var(--ligne); }
+.mq-ligne { display: flex; gap: 14px; align-items: center; padding: 13px 22px; border-bottom: 1px solid var(--ligne); }
+.mq-ligne span { flex: none; width: 48px; font-size: 14px; color: var(--gris); }
+.mq-ligne b { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.mq-cc { background: var(--vert-clair); box-shadow: inset 4px 0 0 var(--echo); }
+.mq-cc b { font-weight: 600; color: var(--titre-c); }
+.mq-corps { padding: 20px 22px 22px; }
+.mq-corps p { margin: 0 0 10px; color: var(--doux); }
+.mq-pdf { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 9px 14px; border: 1px solid var(--ligne); border-radius: 10px; font-size: 15px; }
+.mq-pdf i { flex: none; font-style: normal; font-size: 11px; font-weight: 600; color: #fff; background: #B93A2B; border-radius: 4px; padding: 3px 6px; }
+.maquette .mq-suite { margin: 0; padding: 15px 22px; background: var(--echo); color: #fff; font-size: 15px; font-weight: 600; }
+.adresse .bouton { font-family: inherit; }
